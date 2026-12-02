@@ -28,6 +28,17 @@ const errorMessage = (error) => {
   return error?.message || 'An unexpected error occurred.';
 };
 
+// Short labels for the admin dashboard Course(s) column.
+const COURSE_SHORT = {
+  'ict-0417': '0417', 'cs-0478': '0478', 'ict-4it1': '4IT1', 'cs-4cp0': '4CP0',
+  'cs-9618': '9618', 'ict-cs-foundation': 'Foundation', 'python-basics': 'Python'
+};
+const courseLabels = (ids) => (Array.isArray(ids) ? ids : [])
+  .map((id) => COURSE_SHORT[id] || id).join(', ') || '—';
+// A student profile is complete once Class and at least one Course are saved.
+const profileComplete = (account) => Boolean(account && account.studentClass
+  && Array.isArray(account.courses) && account.courses.length > 0);
+
 if (!firebaseReady) {
   status('Firebase is not configured. Check assets/portal/firebase-config.js.', true);
   if ($('google-login')) $('google-login').disabled = true;
@@ -184,7 +195,13 @@ if (!firebaseReady) {
       for (const item of approved) {
         const opt = document.createElement('option');
         opt.value = item.id;
-        opt.textContent = (item.data().displayName || '—') + ' (' + (item.data().email || '—') + ')';
+        const student = item.data();
+        const details = [];
+        if (student.studentClass) details.push(student.studentClass);
+        const labels = courseLabels(student.courses);
+        if (labels !== '—') details.push(labels);
+        opt.textContent = (student.displayName || '—') + ' (' + (student.email || '—') + ')'
+          + (details.length ? ' — ' + details.join(' • ') : '');
         studentSelect.append(opt);
       }
     }
@@ -361,6 +378,7 @@ if (!firebaseReady) {
       const row = document.createElement('tr');
       for (const value of [
         data.displayName || '—', data.email || '—',
+        data.studentClass || '—', courseLabels(data.courses), data.school || '—',
         data.approved ? 'Approved' : 'Pending', counts[item.id] || 0
       ]) {
         const cell = document.createElement('td');
@@ -389,6 +407,71 @@ if (!firebaseReady) {
     renderEnroll(users, enrollments);
   };
 
+  // Profile completion: shown on the login page right after Google sign-in,
+  // before approval. Class + Course(s) + School are required; asked once.
+  const showProfileForm = (user, account, admin) => {
+    const panel = $('profile-panel');
+    const classSelect = $('profile-class');
+    const coursesBox = $('profile-courses');
+    const schoolInput = $('profile-school');
+    const saveButton = $('profile-save');
+    if (!panel || !classSelect || !coursesBox || !schoolInput || !saveButton) {
+      status('Profile form is missing. Please contact your teacher.', true);
+      return;
+    }
+    // Build the course checkboxes once, from the same COURSES list.
+    if (coursesBox.childElementCount === 0) {
+      for (const course of COURSES) {
+        const label = document.createElement('label');
+        const box = document.createElement('input');
+        box.type = 'checkbox';
+        box.value = course.courseId;
+        label.append(box, document.createTextNode(' ' + course.courseTitle));
+        coursesBox.append(label, document.createElement('br'));
+      }
+    }
+    // Prefill anything already saved (e.g. a partially completed profile).
+    if (account.studentClass) classSelect.value = account.studentClass;
+    if (account.school) schoolInput.value = account.school;
+    if (Array.isArray(account.courses)) {
+      coursesBox.querySelectorAll('input[type="checkbox"]').forEach((box) => {
+        box.checked = account.courses.includes(box.value);
+      });
+    }
+    if (loginButton) loginButton.hidden = true;
+    panel.classList.remove('portal-hidden');
+    status('Please complete your profile so your teacher can approve your account.');
+    saveButton.onclick = async () => {
+      const studentClass = classSelect.value;
+      const courses = [...coursesBox.querySelectorAll('input[type="checkbox"]:checked')]
+        .map((box) => box.value);
+      const school = schoolInput.value.trim();
+      if (!studentClass) { status('Choose your class first.', true); return; }
+      if (courses.length === 0) { status('Tick at least one course.', true); return; }
+      if (!school) { status('Enter your school.', true); return; }
+      saveButton.disabled = true;
+      try {
+        await updateDoc(doc(db, 'users', user.uid), {
+          studentClass, courses, school, profileCompletedAt: serverTimestamp()
+        });
+        panel.classList.add('portal-hidden');
+        routeLogin({ ...account, studentClass, courses, school }, admin);
+      } catch (error) {
+        status('Could not save your profile: ' + errorMessage(error), true);
+        saveButton.disabled = false;
+      }
+    };
+  };
+
+  // After sign-in (and after the profile form, when shown): send the user
+  // where they belong, or leave the pending message on the login page.
+  const routeLogin = (account, admin) => {
+    if (admin) { location.replace('admin-dashboard.html'); return; }
+    if (account.approved === true) { location.replace('student-dashboard.html'); return; }
+    status('Registration received. Your teacher must approve your account before course access is enabled.');
+    if (loginButton) loginButton.hidden = true;
+  };
+
   onAuthStateChanged(auth, async (user) => {
     try {
       if (!user) {
@@ -410,15 +493,16 @@ if (!firebaseReady) {
       });
 
       if (page === 'login') {
-        if (admin) {
-          location.replace('admin-dashboard.html');
-        } else if (account.approved === true) {
-          location.replace('student-dashboard.html');
-        } else {
-          status('Registration received. Your teacher must approve your account before course access is enabled.');
-          if (loginButton) loginButton.hidden = true;
+        if (!profileComplete(account)) {
+          showProfileForm(user, account, admin);
+          return;
         }
+        routeLogin(account, admin);
       } else if (page === 'student') {
+        if (!profileComplete(account) && !admin) {
+          location.replace('login.html');
+          return;
+        }
         if (!account.approved && !admin) {
           status('Your account is pending teacher approval.');
           return;
