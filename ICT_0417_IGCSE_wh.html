@@ -4,31 +4,34 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>IGCSE ICT (0417) - Syllabus Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f5f7;--surface:#fff;--soft:#f2f2f5;--border:#e0e0e6;--text:#1d1d1f;--muted:#6e6e73;
+:root{--bg:#fbfbfd;--surface:#fff;--soft:#f5f5f7;--border:rgba(0,0,0,.08);--text:#1d1d1f;--muted:#6e6e73;
 --p1:#0066cc;--p1-bg:#e8f0fe;--p2:#1a7f37;--p2-bg:#e6f6ea;--p3:#b45309;--p3-bg:#fff4e5;
---shadow:0 2px 8px rgba(0,0,0,.05);color-scheme:light;--font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Myanmar",sans-serif}
+--shadow:0 2px 10px rgba(0,0,0,.03);color-scheme:light;--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,"Noto Sans Myanmar",sans-serif}
 :root[data-theme=dark]{color-scheme:dark;--bg:#000;--surface:#1c1c1e;--soft:#2c2c2e;--border:#3a3a3c;--text:#f5f5f7;--muted:#a1a1a6;
 --p1:#4da3ff;--p1-bg:#10263f;--p2:#4cd070;--p2-bg:#12301c;--p3:#ffb340;--p3-bg:#3a2a10;--shadow:none}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5;padding-bottom:5rem;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6;letter-spacing:-.01em;padding-bottom:5rem;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--p1);outline-offset:2px}
+:focus-visible{outline:2px solid var(--text);outline-offset:2px}
 header{position:sticky;top:0;z-index:100;background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border);padding:.75rem 1.25rem}
 .wrap{max-width:1200px;margin:0 auto}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem}
 .brand{display:flex;align-items:center;gap:.65rem;font-weight:600;font-size:1.1rem}
 .code{font:600 .75rem ui-monospace,Menlo,monospace;background:var(--text);color:var(--bg);padding:.25rem .55rem;border-radius:6px}
 .controls{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
-.search{background:var(--soft);border:1px solid transparent;border-radius:10px;padding:.5rem .9rem;min-width:220px;outline:none}
-.search:focus{border-color:var(--p1)}
+.search{background:var(--soft);border:1px solid transparent;border-radius:12px;padding:.5rem .9rem;min-width:220px;outline:none}
+.search:focus{border-color:var(--text)}
 .chip{background:none;border:0;color:var(--muted);padding:.4rem .8rem;border-radius:99px;font-size:.85rem;font-weight:500;cursor:pointer}
 .chip:hover{background:var(--soft);color:var(--text)}
 .chip.active{background:var(--text);color:var(--bg)}
 .chip.active[data-filter=p1]{background:var(--p1-bg);color:var(--p1)}
 .chip.active[data-filter=p2]{background:var(--p2-bg);color:var(--p2)}
 .chip.active[data-filter=p3]{background:var(--p3-bg);color:var(--p3)}
-.notes-link{display:inline-flex;align-items:center;gap:.4rem;background:var(--p3);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;padding:.45rem .9rem;border-radius:99px}
+.notes-link{display:inline-flex;align-items:center;gap:.4rem;background:var(--text);color:#fff;text-decoration:none;font-weight:600;font-size:.85rem;padding:.45rem .9rem;border-radius:99px}
 .theme-btn{border:1px solid var(--border);background:var(--surface);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:1rem;line-height:1;display:grid;place-items:center;transition:transform .2s}
 .theme-btn:hover{background:var(--soft);transform:rotate(15deg)}
 main{max-width:1200px;margin:1.5rem auto 0;padding:0 1.25rem}
@@ -37,10 +40,7 @@ main{max-width:1200px;margin:1.5rem auto 0;padding:0 1.25rem}
 .resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:1rem;margin-bottom:2rem}
 .res{display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:1.1rem 1.25rem;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
 .res:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.1)}
-.res-icon{font-size:1.8rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex-shrink:0}
-.res.theory .res-icon{background:var(--p1-bg)}
-.res.notes{border-color:var(--p3);background:linear-gradient(135deg,var(--p3-bg),var(--surface))}
-.res.notes .res-icon{background:var(--p3);}
+.res-icon{font-size:1.8rem;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex-shrink:0;background:var(--soft)}
 .res h2{font-size:1.05rem;letter-spacing:-.01em}
 .res p{font-size:.85rem;color:var(--muted)}
 .res .go{margin-left:auto;font-size:1.3rem;color:var(--muted)}
@@ -250,7 +250,7 @@ tb.onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":
 render();
 </script>
 <footer class="wrap" style="text-align:center;color:var(--muted);font-size:.8rem;margin-top:3rem">
-  © 2026  wailinhtet <br>
+  © 2026 Wai Lin Htet <br>
   Not affiliated with Cambridge. Syllabus content © Cambridge University Press &amp; Assessment.
 </footer>
 </body>
