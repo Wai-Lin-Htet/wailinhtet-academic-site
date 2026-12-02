@@ -1,531 +1,402 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ICT IGCSE Spreadsheets Guide | Microsoft Excel Step-by-Step - Tr. WaiLinHtet</title>
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        brand: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                            800: '#166534',
-                            900: '#14532d',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-    <!-- FontAwesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Excel &amp; Spreadsheets — ICT IGCSE Study Guide | Wai Lin Htet</title>
+<meta name="description" content="Master spreadsheets for Cambridge IGCSE ICT (0417) Paper 3 and Edexcel IGCSE ICT (4IT1) Paper 2 — formulas, lookups, charts and exam skills.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbfbfd;--card-bg:rgba(255,255,255,.85);--text-main:#1d1d1f;--text-muted:#6e6e73;--text-subtle:#86868b;--border:rgba(0,0,0,.08);--border-hover:rgba(0,0,0,.16);--accent:#1d1d1f;--accent-soft:rgba(0,0,0,.04);--shadow-sm:0 2px 10px rgba(0,0,0,.03);--shadow-md:0 12px 30px rgba(0,0,0,.06);--radius-lg:20px;--radius-md:12px;--radius-pill:980px}
+*{box-sizing:border-box}
+a{color:inherit}
+a:visited{color:inherit}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display','Inter','Helvetica Neue','Noto Sans Myanmar','Padauk',Arial,sans-serif;background:var(--bg);color:var(--text-main);line-height:1.6;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+.ambient-glow{position:fixed;top:-100px;left:50%;transform:translateX(-50%);width:750px;height:450px;background:radial-gradient(circle,rgba(0,0,0,.035) 0%,rgba(251,251,253,0) 70%);z-index:-1;pointer-events:none}
+header{position:sticky;top:0;background:rgba(251,251,253,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--border);z-index:1000}
+nav{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.5rem}
+.brand{font-weight:600;font-size:.95rem;letter-spacing:-.02em;text-decoration:none;color:var(--text-main);display:flex;align-items:center;gap:.5rem}
+.brand-dot{width:7px;height:7px;background:#1d1d1f;border-radius:50%}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-links{display:flex;gap:1.75rem;list-style:none;margin:0;padding:0}
+.nav-links a{text-decoration:none;color:var(--text-muted);font-size:.85rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--text-main)}
+main{max-width:860px;margin:0 auto;padding:4rem 1.5rem 6rem}
+section{padding-top:5rem;margin-top:-3rem}
+.hero{padding-top:2rem;padding-bottom:3rem;border-bottom:1px solid var(--border)}
+.hero-badge{display:inline-flex;font-size:.78rem;font-weight:600;letter-spacing:.03em;padding:.35rem .85rem;background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-pill);color:var(--text-muted);margin-bottom:1.5rem;box-shadow:var(--shadow-sm)}
+h1{font-size:3.25rem;font-weight:700;letter-spacing:-.04em;line-height:1.1;margin:0 0 1rem;background:linear-gradient(180deg,#1d1d1f 0%,#434344 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-tagline{font-size:1.45rem;font-weight:400;letter-spacing:-.015em;color:var(--text-muted);margin:0 0 1.75rem;line-height:1.35}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem;margin-bottom:2rem}
+.apple-btn{display:inline-flex;align-items:center;gap:.5rem;background:var(--text-main);color:#fff;padding:.65rem 1.25rem;border-radius:var(--radius-pill);font-size:.88rem;font-weight:500;text-decoration:none;transition:all .2s cubic-bezier(.16,1,.3,1)}
+.apple-btn:hover{background:#000;transform:scale(1.02)}
+.apple-btn.ghost{background:transparent;color:var(--text-main);border:1px solid var(--border)}
+.apple-btn.ghost:hover{background:var(--accent-soft);border-color:var(--text-main);transform:none}
+.intro-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem}
+.intro-note{border-left:2px solid var(--text-main);padding-left:1rem;font-size:.88rem;color:var(--text-muted);line-height:1.55}
+.intro-note strong{display:block;color:var(--text-main);font-size:.9rem;margin-bottom:.15rem}
+.section-eyebrow{font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--text-subtle);margin-bottom:.4rem}
+h2{font-size:2rem;font-weight:700;letter-spacing:-.03em;margin:0 0 1.5rem}
+h3{font-size:1.15rem;font-weight:600;letter-spacing:-.02em;margin:2rem 0 .75rem}
+p{margin:0 0 1rem}
+.lead{font-size:1.05rem;line-height:1.7;color:#292929;margin-bottom:1.25rem;max-width:68ch}
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;padding:.25rem 0 1.25rem}
+.course-tile{display:block;text-decoration:none;color:var(--text-main);background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.1rem 1.25rem;box-shadow:var(--shadow-sm);transition:all .25s cubic-bezier(.16,1,.3,1)}
+.course-tile:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--border-hover)}
+.course-code{font-size:.72rem;font-weight:600;color:var(--text-subtle);text-transform:uppercase;letter-spacing:.05em}
+.course-title{color:var(--text-main);font-weight:600;font-size:.95rem;margin-top:.3rem;letter-spacing:-.01em}
+.course-desc{font-size:.82rem;color:var(--text-muted);margin-top:.25rem;line-height:1.45}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);overflow:hidden;margin:0 0 1.5rem;font-size:.92rem;box-shadow:var(--shadow-sm)}
+th,td{padding:.7rem .9rem;text-align:left;vertical-align:top;border-bottom:1px solid rgba(0,0,0,.06)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+th{background:#f5f5f7;font-size:.78rem;font-weight:600;color:var(--text-muted);letter-spacing:.02em}
+code{font-family:ui-monospace,'SF Mono',Consolas,Menlo,monospace;font-size:.85em;background:#f5f5f7;border:1px solid rgba(0,0,0,.06);border-radius:6px;padding:1px 6px;white-space:nowrap}
+td code{white-space:normal;word-break:break-word}
+ul,ol{margin:0 0 1rem;padding-left:1.4rem}
+li{margin:.4rem 0}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding:.55rem 0 .55rem 1.75rem;position:relative;border-bottom:1px solid rgba(0,0,0,.06)}
+.checklist li::before{content:"\2610";position:absolute;left:0;top:.55rem;color:var(--text-subtle);font-size:1rem}
+.finder-input{width:100%;font:inherit;font-size:1rem;padding:.8rem 1rem;border:1px solid var(--border);border-radius:var(--radius-md);background:#fff;color:var(--text-main);margin-bottom:1rem;outline:none}
+.finder-input:focus{border-color:var(--text-main)}
+.finder-result{padding:.9rem 1.1rem}
+.finder-result .course-desc{font-size:.88rem}
+.finder-empty{color:var(--text-muted);font-size:.92rem}
+.practice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem}
+.practice-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.6rem;box-shadow:var(--shadow-sm)}
+.practice-card h3{margin:0 0 .5rem}
+.practice-card p{font-size:.92rem;color:var(--text-muted);margin-bottom:1.25rem}
+footer{border-top:1px solid var(--border);padding:3rem 1.5rem;text-align:center;color:var(--text-subtle);font-size:.85rem}
+footer p{margin:0 0 .5rem}
+@media (max-width:760px){.nav-links{display:none}}
+@media (max-width:640px){h1{font-size:2.4rem}.hero-tagline{font-size:1.2rem}.course-grid{grid-template-columns:1fr}table{font-size:.85rem}}
+</style>
 </head>
-<body class="bg-slate-50 dark:bg-slate-900 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
+<body>
+<div class="ambient-glow"></div>
 
-    <!-- Top Announcement Bar -->
-    <div class="bg-emerald-600 text-white text-xs sm:text-sm py-2 px-4 text-center font-medium shadow-sm">
-        <i class="fa-solid fa-graduation-cap mr-2"></i> ICT IGCSE & O-Level Excel Masterclass | Designed by <span class="font-bold underline decoration-emerald-300">Tr. WaiLinHtet</span>
+<header>
+  <nav>
+    <a href="/" class="brand"><span class="brand-dot"></span><span>Wai Lin Htet</span></a>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#workflow">Workflow</a></li>
+        <li><a href="#modules">Modules</a></li>
+        <li><a href="#functions">Functions</a></li>
+        <li><a href="#lookups">Lookups</a></li>
+        <li><a href="#finder">Finder</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="login.html">Sign in</a></li>
+      </ul>
     </div>
+  </nav>
+</header>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-800/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-700 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-black text-xl shadow-md">
-                    X
-                </div>
-                <div>
-                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight">Excel & Spreadsheets</h1>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">ICT IGCSE Study Guide</p>
-                </div>
-            </div>
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-badge">ICT IGCSE &bull; 0417 &amp; 4IT1</div>
+    <h1>Excel &amp; Spreadsheets</h1>
+    <p class="hero-tagline">Master spreadsheets for Cambridge IGCSE ICT (0417) Paper 3 and Edexcel IGCSE ICT (4IT1) Paper 2 &mdash; formulas, lookups, charts and exam skills.</p>
+    <div class="hero-actions">
+      <a class="apple-btn" href="#functions">See the functions &darr;</a>
+      <a class="apple-btn ghost" href="#practice">Take the quiz</a>
+    </div>
+    <div class="intro-notes">
+      <div class="intro-note">
+        <strong>Paper 3 &mdash; Data Analysis</strong>
+        <span>2 hours 15 minutes &bull; 70 marks &bull; 30% of the qualification. Spreadsheet printouts plus screenshot evidence in an Evidence Document.</span>
+      </div>
+      <div class="intro-note">
+        <strong>What this guide covers</strong>
+        <span>The exam workflow, the 9 core modules, every function in the 2026&ndash;2028 syllabus, lookups from VLOOKUP to XLOOKUP, charts, and a final checklist.</span>
+      </div>
+    </div>
+  </section>
 
-            <div class="hidden md:flex items-center space-x-6 text-sm font-medium">
-                <a href="#workflow" class="hover:text-emerald-600 transition">Step-by-Step</a>
-                <a href="#sections" class="hover:text-emerald-600 transition">9 Core Modules</a>
-                <a href="#lookups" class="hover:text-emerald-600 transition">Lookup Evolution</a>
-                <a href="#tester" class="hover:text-emerald-600 transition">Formula Finder</a>
-                <a href="#quiz" class="hover:text-emerald-600 transition">Practice Quiz</a>
-            </div>
+  <!-- WORKFLOW -->
+  <section id="workflow">
+    <div class="section-eyebrow">Step by step</div>
+    <h2>Exam workflow</h2>
+    <p class="lead">Follow these four steps in order on every spreadsheet task. Clean data in, clean printout out.</p>
+    <div class="course-grid">
+      <div class="course-tile">
+        <div class="course-code">Step 1</div>
+        <div class="course-title">Import CSV data</div>
+        <div class="course-desc">Open or import the provided CSV file. Check column delimiters, make sure headers sit in row 1, and verify no text is cut off.</div>
+      </div>
+      <div class="course-tile">
+        <div class="course-code">Step 2</div>
+        <div class="course-title">Data entry &amp; types</div>
+        <div class="course-desc">Text left-aligned, numbers right-aligned. Use the right type: Short Text, Number, Date/Time, Currency (2 decimal places).</div>
+      </div>
+      <div class="course-tile">
+        <div class="course-code">Step 3</div>
+        <div class="course-title">Formulas &amp; functions</div>
+        <div class="course-desc">Build formulas with uppercase function names. Double-check references &mdash; <code>C3</code> moves when copied, <code>$C$3</code> does not.</div>
+      </div>
+      <div class="course-tile">
+        <div class="course-code">Step 4</div>
+        <div class="course-title">Page setup &amp; print</div>
+        <div class="course-desc">Set orientation and margins, show or hide gridlines as instructed, and fit to page before you print.</div>
+      </div>
+    </div>
+  </section>
 
-            <div class="flex items-center space-x-3">
-                <a href="https://drive.google.com/file/d/16rV6z2Ywe2gBw648X2cBgY8bKSd8FsuD/view?usp=sharing" target="_blank" class="hidden sm:inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 text-xs font-semibold border border-emerald-200 dark:border-emerald-800 hover:bg-emerald-100 transition">
-                    <i class="fa-solid fa-file-pdf"></i>
-                    <span>Mindmap Link</span>
-                </a>
-                <button id="theme-toggle" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 transition">
-                    <i class="fa-solid fa-moon dark:hidden"></i>
-                    <i class="fa-solid fa-sun hidden dark:inline"></i>
-                </button>
-            </div>
-        </div>
-    </header>
+  <!-- MODULES -->
+  <section id="modules">
+    <div class="section-eyebrow">Overview</div>
+    <h2>The 9 core modules</h2>
+    <p class="lead">Everything in this guide maps to these nine modules.</p>
+    <div class="course-grid">
+      <div class="course-tile"><div class="course-code">01</div><div class="course-title">Basic Spreadsheet</div><div class="course-desc">Workbook, worksheet, rows &amp; columns, cells &amp; addresses.</div></div>
+      <div class="course-tile"><div class="course-code">02</div><div class="course-title">Formulas &amp; Functions</div><div class="course-desc">SUM, AVERAGE, MIN, MAX, IF, COUNTIF, COUNTA.</div></div>
+      <div class="course-tile"><div class="course-code">03</div><div class="course-title">Data &amp; Formatting</div><div class="course-desc">Number formats, conditional formatting, text alignment.</div></div>
+      <div class="course-tile"><div class="course-code">04</div><div class="course-title">Tables &amp; Charts</div><div class="course-desc">Sort and filter records; column, bar, line and pie charts with clear titles.</div></div>
+      <div class="course-tile"><div class="course-code">05</div><div class="course-title">Excel Interface</div><div class="course-desc">Formula bar, name box, ribbon and sheet tabs.</div></div>
+      <div class="course-tile"><div class="course-code">06</div><div class="course-title">Data Tools</div><div class="course-desc">Sort, filter and data validation.</div></div>
+      <div class="course-tile"><div class="course-code">07</div><div class="course-title">Lookup Skills</div><div class="course-desc">Lookup value, table range, column index, exact match (<code>FALSE</code>).</div></div>
+      <div class="course-tile"><div class="course-code">08</div><div class="course-title">Printing &amp; Page Setup</div><div class="course-desc">Print area, margins, portrait or landscape, fit to one page wide.</div></div>
+      <div class="course-tile"><div class="course-code">09</div><div class="course-title">Practical Skills</div><div class="course-desc">Grade calculation, weighted averages, summaries and clean evidence capture.</div></div>
+    </div>
+  </section>
 
-    <!-- Hero Section -->
-    <section class="relative py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto text-center">
-        <div class="absolute inset-0 -z-10 flex items-center justify-center opacity-5 dark:opacity-10 pointer-events-none">
-            <span class="text-9xl font-black">EXCEL</span>
-        </div>
-        <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-4">
-            Work Smarter with Excel • Organize • Calculate • Analyze • Achieve
-        </span>
-        <h2 class="text-3xl sm:text-5xl font-extrabold tracking-tight mb-4">
-            Master ICT IGCSE <span class="text-emerald-600 dark:text-emerald-400">Microsoft Excel</span>
-        </h2>
-        <p class="max-w-2xl mx-auto text-sm sm:text-base text-slate-600 dark:text-slate-300 mb-8">
-            Your ultimate minimalist study companion covering basic spreadsheets, formulas, advanced lookups, data entry steps, and practical exam skills. Curated by <strong class="text-slate-900 dark:text-white font-semibold">Tr. WaiLinHtet</strong>.
-        </p>
-        <div class="flex flex-wrap justify-center gap-4">
-            <a href="#workflow" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-lg shadow-emerald-600/20 transition flex items-center space-x-2">
-                <i class="fa-solid fa-list-check"></i>
-                <span>Step-by-Step Guide</span>
-            </a>
-            <a href="https://drive.google.com/file/d/16rV6z2Ywe2gBw648X2cBgY8bKSd8FsuD/view?usp=sharing" target="_blank" class="px-6 py-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 font-semibold text-sm transition flex items-center space-x-2 shadow-sm">
-                <i class="fa-solid fa-cloud-arrow-down text-emerald-600"></i>
-                <span>Open Official Mindmap PDF</span>
-            </a>
-        </div>
-    </section>
+  <!-- KEY IDEAS -->
+  <section id="basics">
+    <div class="section-eyebrow">Key ideas</div>
+    <h2>How a spreadsheet works</h2>
+    <p class="lead">A spreadsheet is a data model &mdash; a mathematical, financial or scientific model used to explore outcomes by changing input values. That is called &ldquo;what-if&rdquo; modelling.</p>
+    <p><strong>Workbook &amp; worksheet.</strong> A workbook (.xlsx) is the whole file. A worksheet is one tab inside it, such as Sales or Finance.</p>
+    <p><strong>Cells &amp; ranges.</strong> A cell is where a column and a row meet (for example <code>B2</code>). It holds numbers, text (a label), or a formula, which always starts with <code>=</code>. A range is a group of cells, for example <code>A1:A5</code>.</p>
+    <p><strong>Named cells &amp; ranges.</strong> Giving a cell a name such as <code>TaxRate</code> makes formulas easier to read &mdash; and a named cell acts as an absolute reference when copied.</p>
+    <p><strong>Formula vs. function.</strong> A formula is your own expression, such as <code>=A1+B1</code>. A function is a ready-made Excel operation, such as <code>=SUM(A1:A5)</code>.</p>
+    <p><strong>Order of calculation (BODMAS).</strong> Brackets first, then powers <code>^</code>, then multiplication <code>*</code> and division <code>/</code>, then addition <code>+</code> and subtraction <code>-</code>.</p>
+    <h3>Cell references</h3>
+    <table>
+      <tr><th>Type</th><th>Example</th><th>When you copy it</th><th>Use it for</th></tr>
+      <tr><td><strong>Relative</strong></td><td><code>A1</code></td><td>Column and row both adjust</td><td>Row-by-row totals, copied down</td></tr>
+      <tr><td><strong>Absolute</strong></td><td><code>$A$1</code></td><td>Column and row stay fixed</td><td>Tax rate, or a lookup table range</td></tr>
+      <tr><td><strong>Mixed</strong></td><td><code>$A1</code> or <code>A$1</code></td><td>One part locks, the other adjusts</td><td>Two-way pricing grids</td></tr>
+    </table>
+  </section>
 
-    <!-- STEP-BY-STEP DATA ENTRY & FORMATTING GUIDE -->
-    <section id="workflow" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
-        <div class="text-center mb-10">
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">Microsoft Excel Step-by-Step Data Guide</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Follow this exact exam workflow to ensure clean data input and error-free formatting.</p>
-        </div>
+  <!-- FUNCTIONS -->
+  <section id="functions">
+    <div class="section-eyebrow">Reference</div>
+    <h2>Functions</h2>
+    <p class="lead">Every function in the 2026&ndash;2028 Cambridge 0417 syllabus, with its syntax and an example.</p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <!-- Step 1 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm relative">
-                <span class="absolute -top-3 left-6 w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow">1</span>
-                <h4 class="font-bold text-base mt-2 mb-2 flex items-center"><i class="fa-solid fa-file-import text-emerald-600 mr-2"></i> Import CSV Data</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Open or import provided CSV files carefully. Check column delimiters, ensure headers align with row 1, and verify that no text is cut off.
-                </p>
-            </div>
-            <!-- Step 2 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm relative">
-                <span class="absolute -top-3 left-6 w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow">2</span>
-                <h4 class="font-bold text-base mt-2 mb-2 flex items-center"><i class="fa-solid fa-table-cells text-emerald-600 mr-2"></i> Data Entry & Types</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Enter text left-aligned and numbers right-aligned. Apply correct data types: Short Text, Number (Integer/Decimal), Date/Time, and Currency ($2 decimal places).
-                </p>
-            </div>
-            <!-- Step 3 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm relative">
-                <span class="absolute -top-3 left-6 w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow">3</span>
-                <h4 class="font-bold text-base mt-2 mb-2 flex items-center"><i class="fa-solid fa-calculator text-emerald-600 mr-2"></i> Formulas & Functions</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Construct accurate formulas using uppercase function names (`SUM`, `AVERAGE`, `IF`, `VLOOKUP`). Double-check cell references (`C3` vs `$C$3` absolute references).
-                </p>
-            </div>
-            <!-- Step 4 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm relative">
-                <span class="absolute -top-3 left-6 w-8 h-8 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-sm shadow">4</span>
-                <h4 class="font-bold text-base mt-2 mb-2 flex items-center"><i class="fa-solid fa-print text-emerald-600 mr-2"></i> Page Setup & Print</h4>
-                <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Set landscape/portrait orientation, adjust margins, enable gridlines visibility in print settings, and ensure fit-to-page rules are met before capture.
-                </p>
-            </div>
-        </div>
-    </section>
+    <h3>Basic, rounding &amp; counting</h3>
+    <table>
+      <tr><th>Function</th><th>What it does</th><th>Syntax</th><th>Example</th></tr>
+      <tr><td><code>SUM()</code></td><td>Adds all numbers in a range</td><td><code>=SUM(range)</code></td><td><code>=SUM(A1:B1)</code> &rarr; 30 (10 + 20)</td></tr>
+      <tr><td><code>AVERAGE()</code></td><td>Mean of the numbers in a range</td><td><code>=AVERAGE(range)</code></td><td><code>=AVERAGE(A1:B1)</code> &rarr; 15</td></tr>
+      <tr><td><code>MIN()</code></td><td>Smallest number in a range</td><td><code>=MIN(range)</code></td><td><code>=MIN(A1:B1)</code> &rarr; 5</td></tr>
+      <tr><td><code>MAX()</code></td><td>Largest number in a range</td><td><code>=MAX(range)</code></td><td><code>=MAX(A1:B1)</code> &rarr; 12</td></tr>
+      <tr><td><code>ROUND()</code></td><td>Rounds to a set number of decimals</td><td><code>=ROUND(number, num_digits)</code></td><td><code>=ROUND(3.1416, 2)</code> &rarr; 3.14</td></tr>
+      <tr><td><code>INT()</code></td><td>Drops the decimals, no rounding up</td><td><code>=INT(number)</code></td><td><code>=INT(17.648)</code> &rarr; 17</td></tr>
+      <tr><td><code>COUNT()</code></td><td>Counts cells with numbers only</td><td><code>=COUNT(range)</code></td><td><code>=COUNT(A1:B1)</code> &rarr; 2</td></tr>
+      <tr><td><code>COUNTA()</code></td><td>Counts all non-blank cells</td><td><code>=COUNTA(range)</code></td><td><code>=COUNTA(A1:B1)</code> &rarr; 2</td></tr>
+      <tr><td><code>COUNTBLANK()</code></td><td>Counts empty cells in a range</td><td><code>=COUNTBLANK(range)</code></td><td><code>=COUNTBLANK(A1:B1)</code> &rarr; 1</td></tr>
+    </table>
 
-    <!-- 9 CORE MINDMAP MODULES -->
-    <section id="sections" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
-        <div class="text-center mb-10">
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">The 9 Core Spreadsheet Modules</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Directly mapped from Tr. WaiLinHtet's masterclass mindmap.</p>
-        </div>
+    <h3>Logical &amp; conditional</h3>
+    <table>
+      <tr><th>Function</th><th>What it does</th><th>Syntax</th><th>Example</th></tr>
+      <tr><td><code>IF()</code></td><td>One value if TRUE, another if FALSE</td><td><code>=IF(logical_test, value_if_true, value_if_false)</code></td><td><code>=IF(B2&gt;=50, "Pass", "Fail")</code></td></tr>
+      <tr><td><code>Nested IF()</code></td><td>IF inside IF, for 3 or more outcomes</td><td><code>=IF(test1, val1, IF(test2, val2, val_else))</code></td><td><code>=IF(A2&gt;=90, "A", IF(A2&gt;=75, "B", "C"))</code></td></tr>
+      <tr><td><code>IFS()</code></td><td>Checks conditions in order, returns the first TRUE one</td><td><code>=IFS(cond1, val1, cond2, val2, ...)</code></td><td><code>=IFS(A2&gt;=90, "A", A2&gt;=75, "B", A2&gt;=50, "C", A2&lt;50, "F")</code></td></tr>
+      <tr><td><code>AND()</code></td><td>TRUE only if every condition is TRUE</td><td><code>=AND(logical1, logical2, ...)</code></td><td><code>=AND(A2&gt;=50, B2&gt;=50)</code></td></tr>
+      <tr><td><code>OR()</code></td><td>TRUE if at least one condition is TRUE</td><td><code>=OR(logical1, logical2, ...)</code></td><td><code>=OR(A2&gt;=50, B2&gt;=50)</code></td></tr>
+      <tr><td><code>NOT()</code></td><td>Reverses TRUE and FALSE</td><td><code>=NOT(logical)</code></td><td><code>=NOT(A2&gt;=50)</code></td></tr>
+      <tr><td><code>IFERROR()</code></td><td>Shows your own message instead of an error</td><td><code>=IFERROR(value, value_if_error)</code></td><td><code>=IFERROR(A1/A2, "Error!")</code></td></tr>
+    </table>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- 1 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">1</span>
-                    <h4 class="font-bold text-base">Basic Spreadsheet</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• <strong>Workbook:</strong> File containing multiple worksheets.</li>
-                    <li>• <strong>Worksheet:</strong> Individual grid sheet.</li>
-                    <li>• <strong>Rows & Columns:</strong> Numbered (1,2,3) & Lettered (A,B,C).</li>
-                    <li>• <strong>Cells & Address:</strong> Intersection (e.g. C3).</li>
-                </ul>
-            </div>
-            <!-- 2 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">2</span>
-                    <h4 class="font-bold text-base">Formula & Functions</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• <strong>SUM / AVERAGE:</strong> Aggregate numerical values.</li>
-                    <li>• <strong>MIN / MAX:</strong> Find smallest or largest value.</li>
-                    <li>• <strong>IF Condition:</strong> `=IF(A1>=50, "Pass", "Fail")`</li>
-                    <li>• <strong>COUNTIF / COUNTA:</strong> Conditional counting.</li>
-                </ul>
-            </div>
-            <!-- 3 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">3</span>
-                    <h4 class="font-bold text-base">Data & Formatting</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• <strong>Number Formats:</strong> Currency ($), Percentage (%), Date.</li>
-                    <li>• <strong>Conditional Formatting:</strong> Highlight cells based on rules.</li>
-                    <li>• <strong>Text Alignment:</strong> Left align text, right align numbers.</li>
-                </ul>
-            </div>
-            <!-- 4 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">4</span>
-                    <h4 class="font-bold text-base">Tables & Charts</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• Organize, sort, and filter tabular records cleanly.</li>
-                    <li>• <strong>Charts:</strong> Column, Bar, Line, and Pie charts.</li>
-                    <li>• Ensure clear axis titles, legends, and chart titles.</li>
-                </ul>
-            </div>
-            <!-- 5 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">5</span>
-                    <h4 class="font-bold text-base">Excel Interface</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• <strong>Formula Bar:</strong> View and edit cell formulas.</li>
-                    <li>• <strong>Name Box:</strong> Displays active cell reference.</li>
-                    <li>• <strong>Ribbon & Sheet Tabs:</strong> Switch worksheets easily.</li>
-                </ul>
-            </div>
-            <!-- 6 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">6</span>
-                    <h4 class="font-bold text-base">Data Tools</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• <strong>Sort:</strong> Arrange data ascending or descending.</li>
-                    <li>• <strong>Filter:</strong> Display specific subset rows.</li>
-                    <li>• <strong>Data Validation:</strong> Restrict input values.</li>
-                </ul>
-            </div>
-            <!-- 7 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">7</span>
-                    <h4 class="font-bold text-base">Lookup Skills</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• Lookup Value & Lookup Table range.</li>
-                    <li>• Return column index number.</li>
-                    <li>• Exact match (`FALSE` or `0`).</li>
-                </ul>
-            </div>
-            <!-- 8 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">8</span>
-                    <h4 class="font-bold text-base">Printing & Page Setup</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• Set Print Area & Margins correctly.</li>
-                    <li>• Choose Portrait or Landscape orientation.</li>
-                    <li>• Scaling: Fit to 1 page wide if required.</li>
-                </ul>
-            </div>
-            <!-- 9 -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex items-center space-x-3 mb-3">
-                    <span class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 font-bold flex items-center justify-center text-sm">9</span>
-                    <h4 class="font-bold text-base">Practical Skills</h4>
-                </div>
-                <ul class="space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                    <li>• Grade calculation & weighted averages.</li>
-                    <li>• Comprehensive data summaries and trend analysis.</li>
-                    <li>• Clean evidence capture for examiners.</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+    <h3>Conditional aggregation (*IF &amp; *IFS)</h3>
+    <p><strong>One condition:</strong> <code>=SUMIF(range, criteria, [sum_range])</code> &mdash; adds values where the range matches. <code>=COUNTIF(range, criteria)</code> &mdash; counts matching cells. <code>=AVERAGEIF(range, criteria, [average_range])</code> &mdash; mean of matching values.</p>
+    <p><strong>Several conditions:</strong> <code>=SUMIFS(sum_range, criteria_range1, criteria1, ...)</code> &mdash; note the sum range comes first. <code>=COUNTIFS(criteria_range1, criteria1, ...)</code> &mdash; counts rows that meet every condition. <code>=AVERAGEIFS(average_range, criteria_range1, criteria1, ...)</code>.</p>
+    <p><strong>Criteria &amp; wildcards.</strong> Text and operator criteria go in double quotes: <code>"Apple"</code>, <code>"&gt;=100"</code>, <code>"&lt;&gt;0"</code>. Use <code>*</code> for any characters and <code>?</code> for one character in partial matches.</p>
 
-    <!-- ADVANCED LOOKUP & FILTER EVOLUTION -->
-    <section id="lookups" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
-        <div class="text-center mb-10">
-            <h3 class="text-2xl sm:text-3xl font-bold tracking-tight">Advanced Lookup & Filter Evolution</h3>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">From basic lookups to modern dynamic arrays.</p>
-        </div>
+    <h3>Lookups</h3>
+    <table>
+      <tr><th>Function</th><th>What it does</th><th>Syntax</th><th>Exam tip</th></tr>
+      <tr><td><code>VLOOKUP()</code></td><td>Searches down the first column of a table, returns a value from that row</td><td><code>=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])</code></td><td>Lock the table with <code>$</code> and use <code>FALSE</code> for an exact match</td></tr>
+      <tr><td><code>HLOOKUP()</code></td><td>Searches across the top row of a table, returns a value from that column</td><td><code>=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])</code></td><td>Use when headers run across Row 1</td></tr>
+      <tr><td><code>XLOOKUP()</code></td><td>Modern replacement for VLOOKUP and HLOOKUP; looks left or right, exact match by default</td><td><code>=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode])</code></td><td><code>=XLOOKUP(102, $A$2:$A$4, $B$2:$B$4, "Not Found")</code></td></tr>
+      <tr><td><code>INDEX() + MATCH()</code></td><td>MATCH finds the position, INDEX returns the value there</td><td><code>=INDEX(return_array, MATCH(lookup_value, lookup_array, 0))</code></td><td><code>=INDEX(B2:B4, MATCH(103, A2:A4, 0))</code></td></tr>
+    </table>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- LOOKUP -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-bold text-base text-emerald-600">LOOKUP</h4>
-                    <span class="text-[10px] bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded font-mono">Basic</span>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Introduced basic lookup functionality across a single row or column vector.</p>
-                <div class="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
-                    =LOOKUP("Samit", A2:A4, B2:B4)
-                </div>
-            </div>
-            <!-- VLOOKUP -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-bold text-base text-emerald-600">VLOOKUP</h4>
-                    <span class="text-[10px] bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded font-mono">Vertical</span>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Added exact-match vertical searching in a structured table range.</p>
-                <div class="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
-                    =VLOOKUP(101, A2:B4, 2, FALSE)
-                </div>
-            </div>
-            <!-- HLOOKUP -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-bold text-base text-emerald-600">HLOOKUP</h4>
-                    <span class="text-[10px] bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded font-mono">Horizontal</span>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Enabled horizontal data lookup scanning across rows.</p>
-                <div class="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
-                    =HLOOKUP("Q3", A1:D2, 2, FALSE)
-                </div>
-            </div>
-            <!-- INDEX + MATCH -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-bold text-base text-emerald-600">INDEX + MATCH</h4>
-                    <span class="text-[10px] bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded font-mono">Flexible</span>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Improved lookup flexibility by decoupling return columns.</p>
-                <div class="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
-                    =INDEX(B2:B4, MATCH("Table", A2:A4, 0))
-                </div>
-            </div>
-            <!-- XLOOKUP -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-bold text-base text-emerald-600">XLOOKUP</h4>
-                    <span class="text-[10px] bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded font-mono">Modern</span>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Simplified and modernized lookups with intuitive syntax.</p>
-                <div class="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
-                    =XLOOKUP("Emma", A2:A4, B2:B4)
-                </div>
-            </div>
-            <!-- FILTER -->
-            <div class="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm">
-                <div class="flex justify-between items-center mb-2">
-                    <h4 class="font-bold text-base text-emerald-600">FILTER</h4>
-                    <span class="text-[10px] bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded font-mono">Dynamic</span>
-                </div>
-                <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">Introduced dynamic array filtering based on boolean conditions.</p>
-                <div class="bg-slate-50 dark:bg-slate-900 p-3 rounded-xl font-mono text-xs text-emerald-700 dark:text-emerald-300 overflow-x-auto">
-                    =FILTER(A2:B4, B2:B4>55)
-                </div>
-            </div>
-        </div>
-    </section>
+    <h3>Maths, text &amp; date / time</h3>
+    <table>
+      <tr><th>Function</th><th>What it does</th><th>Syntax</th></tr>
+      <tr><td><code>TRUNC()</code></td><td>Cuts off decimals without rounding</td><td><code>=TRUNC(number, num_digits)</code></td></tr>
+      <tr><td><code>CEILING()</code></td><td>Rounds up to the nearest multiple</td><td><code>=CEILING(number, significance)</code></td></tr>
+      <tr><td><code>FLOOR()</code></td><td>Rounds down to the nearest multiple</td><td><code>=FLOOR(number, significance)</code></td></tr>
+      <tr><td><code>SQRT()</code></td><td>Square root</td><td><code>=SQRT(number)</code></td></tr>
+      <tr><td><code>ABS()</code></td><td>Absolute (positive) value</td><td><code>=ABS(number)</code></td></tr>
+      <tr><td><code>CONCATENATE()</code></td><td>Joins text together</td><td><code>=CONCATENATE(text1, " ", text2)</code></td></tr>
+      <tr><td><code>LEFT()</code> / <code>RIGHT()</code></td><td>Characters from the start / end of text</td><td><code>=LEFT(text, num_chars)</code></td></tr>
+      <tr><td><code>MID()</code></td><td>Characters from the middle of text</td><td><code>=MID(text, start_num, num_chars)</code></td></tr>
+      <tr><td><code>FIND()</code></td><td>Position of text inside other text</td><td><code>=FIND("abc", text)</code></td></tr>
+      <tr><td><code>LEN()</code></td><td>Number of characters in text</td><td><code>=LEN(text)</code></td></tr>
+      <tr><td><code>TODAY()</code> / <code>NOW()</code></td><td>Current date / current date and time</td><td><code>=TODAY()</code></td></tr>
+      <tr><td><code>YEAR()</code> / <code>MONTH()</code> / <code>DAY()</code></td><td>Parts of a date</td><td><code>=YEAR(cell)</code></td></tr>
+      <tr><td><code>HOUR()</code> / <code>MINUTE()</code> / <code>SECOND()</code></td><td>Parts of a time</td><td><code>=HOUR(cell)</code></td></tr>
+      <tr><td><code>DATEVALUE()</code></td><td>Turns date text into a real date</td><td><code>=DATEVALUE(date_text)</code></td></tr>
+    </table>
+  </section>
 
-    <!-- INTERACTIVE FORMULA FINDER -->
-    <section id="tester" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
-        <div class="bg-white dark:bg-slate-800 p-6 sm:p-10 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-sm">
-            <div class="text-center mb-8">
-                <h3 class="text-2xl font-bold tracking-tight">Interactive Formula Search & Syntax Tester</h3>
-                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Type any function name to instantly review its syntax and exam usage.</p>
-            </div>
-            <div class="max-w-md mx-auto mb-8">
-                <div class="relative">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
-                        <i class="fa-solid fa-magnifying-glass"></i>
-                    </span>
-                    <input type="text" id="formula-search" placeholder="Search formula (e.g. VLOOKUP, SUM, IF)..." class="w-full pl-10 pr-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 transition">
-                </div>
-            </div>
-            <div id="formula-results" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <!-- Populated dynamically via JavaScript -->
-            </div>
-        </div>
-    </section>
+  <!-- LOOKUPS -->
+  <section id="lookups">
+    <div class="section-eyebrow">Lookups</div>
+    <h2>From VLOOKUP to XLOOKUP</h2>
+    <p class="lead">Lookups have grown simpler over time. Learn VLOOKUP first &mdash; it is the exam core &mdash; then XLOOKUP, the modern replacement.</p>
+    <table>
+      <tr><th>Function</th><th>What it does</th><th>Example</th></tr>
+      <tr><td><code>LOOKUP()</code></td><td>Basic search down one column or across one row</td><td><code>=LOOKUP("Samit", A2:A4, B2:B4)</code></td></tr>
+      <tr><td><code>VLOOKUP()</code></td><td>Exact-match vertical search in a table</td><td><code>=VLOOKUP(101, A2:B4, 2, FALSE)</code></td></tr>
+      <tr><td><code>HLOOKUP()</code></td><td>Horizontal search across rows</td><td><code>=HLOOKUP("Q3", A1:D2, 2, FALSE)</code></td></tr>
+      <tr><td><code>INDEX + MATCH()</code></td><td>Flexible lookup &mdash; return column is not fixed</td><td><code>=INDEX(B2:B4, MATCH("Table", A2:A4, 0))</code></td></tr>
+      <tr><td><code>XLOOKUP()</code></td><td>Modern lookup, works in any direction</td><td><code>=XLOOKUP("Emma", A2:A4, B2:B4)</code></td></tr>
+      <tr><td><code>FILTER()</code></td><td>Returns every row that meets a condition</td><td><code>=FILTER(A2:B4, B2:B4&gt;55)</code></td></tr>
+    </table>
+  </section>
 
-    <!-- PRACTICE EXAM QUIZ -->
-    <section id="quiz" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200 dark:border-slate-800">
-        <div class="bg-emerald-900 text-white p-6 sm:p-10 rounded-3xl shadow-xl">
-            <div class="text-center mb-8">
-                <span class="bg-emerald-800 text-emerald-200 text-xs font-bold py-1 px-3 rounded-full uppercase">Exam Check</span>
-                <h3 class="text-2xl sm:text-3xl font-bold mt-2">ICT IGCSE Spreadsheets Quiz</h3>
-                <p class="text-emerald-200 text-sm mt-1">Test your knowledge before the exam!</p>
-            </div>
+  <!-- DATA & CHARTS -->
+  <section id="data">
+    <div class="section-eyebrow">Data &amp; charts</div>
+    <h2>Working with data</h2>
+    <p><strong>Sorting.</strong> Ascending (A&ndash;Z, smallest first) or descending. Select the whole table first, so rows stay together.</p>
+    <p><strong>Filtering.</strong> Show only the rows you need, with Text or Number Filters and operators (<code>=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&lt;&gt;</code>), AND / OR, and wildcards (<code>*</code>, <code>?</code>). Clear filters before the next step if the full data is needed again.</p>
+    <p><strong>Formatting.</strong> Set exact decimal places, currency symbols ($, &pound;, &euro;), percentages and date formats as the task asks. Widen columns so nothing shows as <code>###</code>. Use Wrap Text, borders and shading to keep the sheet readable.</p>
+    <p><strong>Conditional formatting.</strong> Colour a cell automatically when its value meets a rule &mdash; for example, highlight values below 50 in red.</p>
+    <p><strong>Values view vs. formulae view.</strong> Paper 3 usually needs two printouts: values view (the results) and formulae view (Ctrl + ~, showing every formula as text). Re-adjust column widths in formulae view so long IF or VLOOKUP formulas are never cut off.</p>
+    <p><strong>Page setup.</strong> Portrait or landscape, fit to one page wide, gridlines on or off as instructed. Put your name, centre number and candidate number in the header or footer.</p>
+    <h3>Choosing a chart</h3>
+    <table>
+      <tr><th>Chart</th><th>Best for</th><th>Remember</th></tr>
+      <tr><td><strong>Bar / Column</strong></td><td>Comparing values across categories</td><td>Hold Ctrl to select columns that are not next to each other</td></tr>
+      <tr><td><strong>Line</strong></td><td>Trends and change over time</td><td>Label the time axis and the value axis clearly</td></tr>
+      <tr><td><strong>Pie</strong></td><td>Shares of one whole, as percentages</td><td>One data series only; show a legend or percentage labels</td></tr>
+      <tr><td><strong>Histogram</strong></td><td>Frequency of continuous data in groups (bins)</td><td>Bars touch &mdash; no gaps &mdash; because the data is continuous</td></tr>
+      <tr><td><strong>Scatter</strong></td><td>Relationship between two numbers</td><td>Each point is one (x, y) pair; add a trendline if asked</td></tr>
+    </table>
+    <p>Every chart needs a chart title, an X-axis title and a Y-axis title (with units where they apply). Show a legend when there is more than one data series.</p>
+  </section>
 
-            <div id="quiz-container" class="max-w-2xl mx-auto bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 p-6 sm:p-8 rounded-2xl shadow-lg">
-                <div id="question-box">
-                    <!-- Quiz loaded via JS -->
-                </div>
-            </div>
-        </div>
-    </section>
+  <!-- CHECKLIST -->
+  <section id="checklist">
+    <div class="section-eyebrow">Before you print</div>
+    <h2>Paper 3 exam checklist</h2>
+    <ul class="checklist">
+      <li><strong>Candidate details</strong> &mdash; name, centre number and candidate number in the exact header or footer position the task asks for.</li>
+      <li><strong>Zero truncation</strong> &mdash; every label, number and formula is fully visible in Print Preview. No <code>###</code>, no cut-off text.</li>
+      <li><strong>Replication check</strong> &mdash; <code>$</code> absolute references on lookup tables and constant cells, so copied formulas do not shift.</li>
+      <li><strong>Evidence Document</strong> &mdash; clear screenshots of conditional formatting rules, named ranges and file paths where requested.</li>
+    </ul>
+  </section>
 
-    <!-- Footer -->
-    <footer class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-8 px-4 text-center text-xs text-slate-500 dark:text-slate-400 mt-16">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div>
-                <p class="font-bold text-slate-700 dark:text-slate-200 text-sm">ICT IGCSE Spreadsheets Masterclass</p>
-                <p>Designed and structured by <span class="text-emerald-600 dark:text-emerald-400 font-semibold">Tr. WaiLinHtet</span></p>
-            </div>
-            <div class="flex items-center space-x-4">
-                <a href="https://drive.google.com/file/d/16rV6z2Ywe2gBw648X2cBgY8bKSd8FsuD/view?usp=sharing" target="_blank" class="hover:text-emerald-600 transition flex items-center space-x-1">
-                    <i class="fa-solid fa-link"></i>
-                    <span>Official Mindmap Link</span>
-                </a>
-            </div>
-        </div>
-    </footer>
+  <!-- FINDER -->
+  <section id="finder">
+    <div class="section-eyebrow">Finder</div>
+    <h2>Formula finder</h2>
+    <p class="lead">Type a function name &mdash; or what it does &mdash; to see its syntax.</p>
+    <input class="finder-input" id="formula-search" type="text" placeholder="Try SUM, lookup, average, count&hellip;" autocomplete="off">
+    <div class="course-grid" id="formula-results"></div>
+  </section>
 
-    <!-- Interactive Scripts -->
-    <script>
-        // Dark Mode Toggle
-        const themeToggleBtn = document.getElementById('theme-toggle');
-        const htmlElement = document.documentElement;
+  <!-- PRACTICE -->
+  <section id="practice">
+    <div class="section-eyebrow">Practice</div>
+    <h2>Test yourself</h2>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <h3>Excel Quiz &mdash; Spreadsheets</h3>
+        <p>30 questions on formulas, lookups, formatting and charts. Same quiz as on the Practical page.</p>
+        <a class="apple-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSf3V8VibdjTgib8-HwBLK7h7jb7whuzYym2jkCimp6Eba7i8A/viewform" target="_blank" rel="noopener">Take the quiz &rarr;</a>
+      </div>
+      <div class="practice-card">
+        <h3>Download the PDF</h3>
+        <p>The spreadsheet guide as a PDF, for offline revision.</p>
+        <a class="apple-btn ghost" href="https://drive.google.com/file/d/16rV6z2Ywe2gBw648X2cBgY8bKSd8FsuD/view?usp=sharing" target="_blank" rel="noopener">Download PDF &darr;</a>
+      </div>
+    </div>
+  </section>
+</main>
 
-        themeToggleBtn.addEventListener('click', () => {
-            if (htmlElement.classList.contains('dark')) {
-                htmlElement.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-            } else {
-                htmlElement.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-            }
-        });
+<footer>
+  <p>&copy; 2026 Wai Lin Htet &bull; Yangon, Myanmar &bull; Computer Science Educator &amp; Researcher</p>
+  <p style="max-width:640px;margin:1rem auto 0;font-size:.75rem;line-height:1.5">Independent educator site. Not affiliated with or endorsed by Cambridge University Press &amp; Assessment, Pearson Edexcel, or the Ontario Ministry of Education. Exam board and curriculum names are used only to identify syllabuses; all trademarks and exam materials belong to their owners.</p>
+</footer>
 
-        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            htmlElement.classList.add('dark');
-        }
-
-        // Formula Data for Search
-        const formulas = [
-            { name: "VLOOKUP", syntax: "=VLOOKUP(lookup_value, table_array, col_index, [range_lookup])", desc: "Searches for a value in the leftmost column and returns a value in the same row from a specified column." },
-            { name: "XLOOKUP", syntax: "=XLOOKUP(lookup_value, lookup_array, return_array)", desc: "Modern search function looking through an array and returning corresponding items." },
-            { name: "INDEX + MATCH", syntax: "=INDEX(return_range, MATCH(lookup_value, lookup_range, 0))", desc: "Highly flexible two-way lookup combination used to look left or right." },
-            { name: "IF", syntax: "=IF(logical_test, value_if_true, value_if_false)", desc: "Performs a conditional test and returns one value if true, another if false." },
-            { name: "SUM", syntax: "=SUM(number1, [number2], ...)", desc: "Adds all numbers in a specified range of cells." },
-            { name: "AVERAGE", syntax: "=AVERAGE(number1, [number2], ...)", desc: "Calculates the arithmetic mean of given numbers." },
-            { name: "COUNTIF", syntax: "=COUNTIF(range, criteria)", desc: "Counts the number of cells within a range that meet a single condition." },
-            { name: "ROUND", syntax: "=ROUND(number, num_digits)", desc: "Rounds a number to a specified number of decimal places." }
-        ];
-
-        const searchInput = document.getElementById('formula-search');
-        const resultsContainer = document.getElementById('formula-results');
-
-        function renderFormulas(filterText = '') {
-            resultsContainer.innerHTML = '';
-            const filtered = formulas.filter(f => f.name.toLowerCase().includes(filterText.toLowerCase()) || f.desc.toLowerCase().includes(filterText.toLowerCase()));
-            
-            if (filtered.length === 0) {
-                resultsContainer.innerHTML = `<div class="col-span-full text-center text-slate-400 py-4 text-xs">No matching formula found.</div>`;
-                return;
-            }
-
-            filtered.forEach(f => {
-                const card = document.createElement('div');
-                card.className = "bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col justify-between";
-                card.innerHTML = `
-                    <div>
-                        <h5 class="font-bold text-sm text-emerald-600 mb-1">${f.name}</h5>
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mb-3">${f.desc}</p>
-                    </div>
-                    <div class="bg-white dark:bg-slate-800 p-2 rounded-lg font-mono text-[11px] text-emerald-700 dark:text-emerald-300 border border-slate-200 dark:border-slate-700 overflow-x-auto">
-                        ${f.syntax}
-                    </div>
-                `;
-                resultsContainer.appendChild(card);
-            });
-        }
-
-        renderFormulas();
-        searchInput.addEventListener('input', (e) => renderFormulas(e.target.value));
-
-        // Quiz Logic
-        const quizData = [
-            {
-                question: "Which alignment is standard for numerical values in spreadsheets?",
-                options: ["Left-aligned", "Right-aligned", "Centered", "Justified"],
-                answer: 1
-            },
-            {
-                question: "What parameter must be set to FALSE (or 0) in VLOOKUP for an exact match?",
-                options: ["Col_index_num", "Range_lookup", "Lookup_value", "Table_array"],
-                answer: 1
-            },
-            {
-                question: "Which function calculates the arithmetic mean of a range of cells?",
-                options: ["SUM", "COUNT", "AVERAGE", "MEDIAN"],
-                answer: 2
-            }
-        ];
-
-        let currentQuestion = 0;
-        let score = 0;
-
-        const questionBox = document.getElementById('question-box');
-
-        function loadQuiz() {
-            if (currentQuestion < quizData.length) {
-                const q = quizData[currentQuestion];
-                let optionsHtml = '';
-                q.options.forEach((opt, idx) => {
-                    optionsHtml += `<button onclick="checkAnswer(${idx})" class="w-full text-left p-3 rounded-xl bg-slate-50 dark:bg-slate-700 hover:bg-emerald-50 dark:hover:bg-emerald-950 border border-slate-200 dark:border-slate-600 text-sm font-medium transition mb-2">${opt}</button>`;
-                });
-                questionBox.innerHTML = `
-                    <div class="flex justify-between items-center mb-3 text-xs text-slate-400 font-semibold uppercase">
-                        <span>Question ${currentQuestion + 1} of ${quizData.length}</span>
-                        <span>Score: ${score}</span>
-                    </div>
-                    <h4 class="font-bold text-base mb-4">${q.question}</h4>
-                    <div class="space-y-2">${optionsHtml}</div>
-                `;
-            } else {
-                questionBox.innerHTML = `
-                    <div class="text-center py-6">
-                        <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center text-2xl mx-auto mb-4">
-                            <i class="fa-solid fa-award"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-2">Quiz Completed!</h4>
-                        <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Your Score: ${score} out of ${quizData.length}</p>
-                        <button onclick="resetQuiz()" class="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition">Try Again</button>
-                    </div>
-                `;
-            }
-        }
-
-        window.checkAnswer = function(selectedIdx) {
-            if (selectedIdx === quizData[currentQuestion].answer) {
-                score++;
-            }
-            currentQuestion++;
-            loadQuiz();
-        }
-
-        window.resetQuiz = function() {
-            currentQuestion = 0;
-            score = 0;
-            loadQuiz();
-        }
-
-        loadQuiz();
-    </script>
+<script>
+var formulas=[
+{n:'SUM',s:'=SUM(range)',u:'Adds all numbers in a range.'},
+{n:'AVERAGE',s:'=AVERAGE(range)',u:'Mean of the numbers in a range.'},
+{n:'MIN',s:'=MIN(range)',u:'Smallest number in a range.'},
+{n:'MAX',s:'=MAX(range)',u:'Largest number in a range.'},
+{n:'ROUND',s:'=ROUND(number, num_digits)',u:'Rounds to a set number of decimals.'},
+{n:'INT',s:'=INT(number)',u:'Drops the decimals, no rounding up.'},
+{n:'COUNT',s:'=COUNT(range)',u:'Counts cells with numbers only.'},
+{n:'COUNTA',s:'=COUNTA(range)',u:'Counts all non-blank cells.'},
+{n:'COUNTBLANK',s:'=COUNTBLANK(range)',u:'Counts empty cells in a range.'},
+{n:'IF',s:'=IF(logical_test, value_if_true, value_if_false)',u:'One value if TRUE, another if FALSE.'},
+{n:'Nested IF',s:'=IF(test1, val1, IF(test2, val2, val_else))',u:'IF inside IF, for 3 or more outcomes.'},
+{n:'IFS',s:'=IFS(cond1, val1, cond2, val2, ...)',u:'Checks conditions in order, returns the first TRUE one.'},
+{n:'AND',s:'=AND(logical1, logical2, ...)',u:'TRUE only if every condition is TRUE.'},
+{n:'OR',s:'=OR(logical1, logical2, ...)',u:'TRUE if at least one condition is TRUE.'},
+{n:'NOT',s:'=NOT(logical)',u:'Reverses TRUE and FALSE.'},
+{n:'IFERROR',s:'=IFERROR(value, value_if_error)',u:'Shows your own message instead of an error.'},
+{n:'SUMIF',s:'=SUMIF(range, criteria, [sum_range])',u:'Adds values where the range matches one condition.'},
+{n:'COUNTIF',s:'=COUNTIF(range, criteria)',u:'Counts cells matching one condition.'},
+{n:'AVERAGEIF',s:'=AVERAGEIF(range, criteria, [average_range])',u:'Mean of values matching one condition.'},
+{n:'SUMIFS',s:'=SUMIFS(sum_range, criteria_range1, criteria1, ...)',u:'Adds values matching several conditions. Sum range comes first.'},
+{n:'COUNTIFS',s:'=COUNTIFS(criteria_range1, criteria1, ...)',u:'Counts rows that meet every condition.'},
+{n:'AVERAGEIFS',s:'=AVERAGEIFS(average_range, criteria_range1, criteria1, ...)',u:'Mean of values matching several conditions.'},
+{n:'VLOOKUP',s:'=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])',u:'Searches down the first column of a table. Use FALSE for an exact match.'},
+{n:'HLOOKUP',s:'=HLOOKUP(lookup_value, table_array, row_index_num, [range_lookup])',u:'Searches across the top row of a table.'},
+{n:'XLOOKUP',s:'=XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode])',u:'Modern lookup, works in any direction, exact match by default.'},
+{n:'INDEX',s:'=INDEX(return_array, row_num, [column_num])',u:'Returns the value at a position. Used with MATCH.'},
+{n:'MATCH',s:'=MATCH(lookup_value, lookup_array, [match_type])',u:'Finds the position of a value. 0 means exact match.'},
+{n:'LOOKUP',s:'=LOOKUP(lookup_value, lookup_array, return_array)',u:'Basic search down one column or across one row.'},
+{n:'FILTER',s:'=FILTER(array, condition)',u:'Returns every row that meets a condition.'},
+{n:'TRUNC',s:'=TRUNC(number, num_digits)',u:'Cuts off decimals without rounding.'},
+{n:'CEILING',s:'=CEILING(number, significance)',u:'Rounds up to the nearest multiple.'},
+{n:'FLOOR',s:'=FLOOR(number, significance)',u:'Rounds down to the nearest multiple.'},
+{n:'SQRT',s:'=SQRT(number)',u:'Square root.'},
+{n:'ABS',s:'=ABS(number)',u:'Absolute (positive) value.'},
+{n:'CONCATENATE',s:'=CONCATENATE(text1, " ", text2)',u:'Joins text together.'},
+{n:'LEFT',s:'=LEFT(text, num_chars)',u:'Characters from the start of text.'},
+{n:'RIGHT',s:'=RIGHT(text, num_chars)',u:'Characters from the end of text.'},
+{n:'MID',s:'=MID(text, start_num, num_chars)',u:'Characters from the middle of text.'},
+{n:'FIND',s:'=FIND("abc", text)',u:'Position of text inside other text.'},
+{n:'LEN',s:'=LEN(text)',u:'Number of characters in text.'},
+{n:'TODAY',s:'=TODAY()',u:'Current date.'},
+{n:'NOW',s:'=NOW()',u:'Current date and time.'},
+{n:'YEAR',s:'=YEAR(cell)',u:'Year part of a date.'},
+{n:'MONTH',s:'=MONTH(cell)',u:'Month part of a date.'},
+{n:'DAY',s:'=DAY(cell)',u:'Day part of a date.'},
+{n:'HOUR',s:'=HOUR(cell)',u:'Hour part of a time.'},
+{n:'MINUTE',s:'=MINUTE(cell)',u:'Minute part of a time.'},
+{n:'SECOND',s:'=SECOND(cell)',u:'Second part of a time.'},
+{n:'DATEVALUE',s:'=DATEVALUE(date_text)',u:'Turns date text into a real date.'}
+];
+var input=document.getElementById('formula-search');
+var out=document.getElementById('formula-results');
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function render(q){
+  q=(q||'').toLowerCase();
+  var list=formulas.filter(function(f){return f.n.toLowerCase().indexOf(q)>-1||f.u.toLowerCase().indexOf(q)>-1||f.s.toLowerCase().indexOf(q)>-1;});
+  if(!list.length){out.innerHTML='<p class="finder-empty">No function matches that search. Try SUM, IF, VLOOKUP or COUNT.</p>';return;}
+  out.innerHTML=list.map(function(f){
+    return '<div class="course-tile finder-result"><div class="course-title">'+esc(f.n)+'</div><div class="course-desc"><code>'+esc(f.s)+'</code></div><div class="course-desc">'+esc(f.u)+'</div></div>';
+  }).join('');
+}
+input.addEventListener('input',function(){render(input.value);});
+render('');
+</script>
 </body>
 </html>
