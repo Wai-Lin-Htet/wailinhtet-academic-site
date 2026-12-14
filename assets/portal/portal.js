@@ -53,11 +53,21 @@ if (!firebaseReady) {
   if (loginButton) {
     loginButton.addEventListener('click', async () => {
       loginButton.disabled = true;
-      status('Signing in with Google…');
+      status('Signing in with Google… If this takes too long, your network may be blocking sign-in — try mobile data or home Wi-Fi.');
       try {
-        await signInWithPopup(auth, provider);
+        // On slow or filtered networks (e.g. some school Wi-Fi) the popup can
+        // hang forever without an error. Time out after 20 seconds and fall
+        // back to the redirect flow instead of leaving the student stuck.
+        await Promise.race([
+          signInWithPopup(auth, provider),
+          new Promise((_, reject) => setTimeout(
+            () => reject(Object.assign(new Error('Sign-in timed out'), { code: 'auth/popup-timeout' })),
+            20000))
+        ]);
       } catch (error) {
-        if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment') {
+        if (error.code === 'auth/popup-blocked' || error.code === 'auth/operation-not-supported-in-this-environment'
+            || error.code === 'auth/popup-timeout' || error.code === 'auth/network-request-failed') {
+          status('Popup sign-in did not work on this network. Redirecting to Google sign-in…');
           try {
             await signInWithRedirect(auth, provider);
             return;
