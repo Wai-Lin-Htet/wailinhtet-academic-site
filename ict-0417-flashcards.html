@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT 0417 Flashcards | SrWL Learning</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: #F0F7FF; color: #172B63; min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; }
+  .brand { background: #172B63; color: #fff; font-weight: bold; padding: 8px 20px; border-radius: 12px; font-size: 20px; }
+  .brand span { color: #FFD54F; font-size: 12px; display: block; text-align: center; letter-spacing: 2px; }
+  h1 { margin: 18px 0 4px; font-size: 28px; text-align: center; }
+  .sub { color: #245A81; margin-bottom: 18px; text-align: center; }
+  .progress-wrap { width: 100%; max-width: 560px; background: #D6EAF8; border-radius: 20px; height: 14px; overflow: hidden; }
+  .progress { height: 100%; width: 0%; background: #245A81; transition: width .3s; }
+  .counter { margin: 8px 0 16px; font-size: 14px; color: #245A81; }
+  .scene { width: 100%; max-width: 560px; height: 320px; perspective: 1200px; cursor: pointer; }
+  .card { width: 100%; height: 100%; position: relative; transform-style: preserve-3d; transition: transform .5s; }
+  .card.flipped { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 20px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px; text-align: center; box-shadow: 0 6px 20px rgba(23,43,99,.15); }
+  .front { background: #172B63; color: #fff; }
+  .front .term { font-size: 34px; font-weight: bold; }
+  .front .hint { margin-top: 16px; font-size: 14px; color: #BFD9EE; }
+  .back { background: #fff; color: #172B63; transform: rotateY(180deg); border: 3px solid #245A81; }
+  .back .def { font-size: 21px; line-height: 1.5; }
+  .controls { display: flex; gap: 12px; margin-top: 22px; flex-wrap: wrap; justify-content: center; }
+  button { border: none; border-radius: 12px; padding: 13px 24px; font-size: 16px; font-weight: bold; cursor: pointer; }
+  .know { background: #1E9E5A; color: #fff; }
+  .dont { background: #E05252; color: #fff; }
+  .nav { background: #fff; color: #245A81; border: 2px solid #245A81; }
+  .done { display: none; text-align: center; margin-top: 30px; }
+  .done h2 { font-size: 26px; margin-bottom: 10px; }
+  footer { margin-top: 34px; color: #245A81; font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+  <div class="brand">SrWL<span>LEARNING</span></div>
+  <h1>ICT 0417 Flashcards</h1>
+  <p class="sub">Tap the card to flip</p>
+  <select id="chapter" style="padding:12px 18px;font-size:16px;border-radius:12px;border:2px solid #245A81;margin-bottom:18px;background:#fff;color:#172B63;font-weight:bold"></select>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+  <p class="counter" id="counter"></p>
+  <div class="scene" id="scene">
+    <div class="card" id="card">
+      <div class="face front"><div class="term" id="term"></div><div class="hint">Tap to see the definition</div></div>
+      <div class="face back"><div class="def" id="def"></div></div>
+    </div>
+  </div>
+  <div class="controls" id="controls">
+    <button class="nav" id="prev">◀ Prev</button>
+    <button class="dont" id="dont">✗ Still learning</button>
+    <button class="know" id="know">✓ I know this</button>
+    <button class="nav" id="next">Next ▶</button>
+  </div>
+  <div class="done" id="done">
+    <h2>🎉 Well done!</h2>
+    <p id="score"></p>
+    <div class="controls"><button class="know" id="restart">Study again (shuffled)</button></div>
+  </div>
+  <footer>SrWL Learning • Sayar Wai Lin Htet • wailinhtet.com</footer>
+<script>
+const CHAPTERS = {"1. Types & Components": [["Hardware", "Physical components you can touch, e.g. keyboard, CPU."], ["Software", "Programs/instructions telling the computer what to do."], ["System Software", "Manages hardware, e.g. OS, drivers, utilities."], ["Application Software", "Helps user do tasks, e.g. word processor."], ["CPU", "Fetches, decodes and executes instructions."], ["ALU", "Performs arithmetic and logical operations."], ["Control Unit", "Controls flow of data/instructions in CPU."], ["Register", "Small fast storage inside CPU."], ["Motherboard", "Main board connecting all internal components."], ["NIC", "Connects computer to a network."], ["RAM", "Volatile working memory; lost when power off."], ["ROM", "Non-volatile; stores start-up instructions."], ["Analogue Data", "Varies continuously, e.g. sound."], ["Digital Data", "Discrete binary values (0/1)."], ["ADC", "Converts analogue signals to digital data."], ["DAC", "Converts digital data to analogue signals."], ["Backing Storage", "Permanent storage, e.g. SSD, HDD."], ["Embedded Computer", "Built into a device to control it."], ["Operating System", "Manages hardware and provides user interface."], ["Device Driver", "Lets OS communicate with hardware."]], "2. Input & Output Devices": [["Input Device", "Captures data into computer, e.g. keyboard."], ["Output Device", "Presents results, e.g. monitor, printer."], ["Barcode Reader", "Reads barcodes using laser/light sensor."], ["QR Code", "2D code scanned by camera, stores more data than barcode."], ["OCR", "Optical Character Recognition \u2014 converts scanned text to editable text."], ["OMR", "Optical Mark Recognition \u2014 detects shaded marks on forms."], ["MICR", "Reads magnetic ink characters on cheques."], ["Touchscreen", "Both input and output device."], ["Graphics Tablet", "Draw freehand images accurately with stylus."], ["Webcam", "Captures video/images for input."], ["Microphone", "Captures sound; needs ADC."], ["Sensor", "Measures physical quantities, e.g. temperature."], ["Inkjet Printer", "Sprays ink; good colour photos."], ["Laser Printer", "Fast, high-quality; good for offices."], ["Thermal Printer", "Heat on special paper; receipts."], ["Dot Matrix Printer", "Impact printer; multi-part forms."], ["3D Printer", "Builds objects layer by layer."], ["Plotter", "Draws large vector graphics, e.g. plans."], ["Actuator", "Converts electrical signals into movement."], ["Speaker", "Outputs sound; needs DAC."]], "3. Storage Devices & Media": [["SSD", "Solid State Drive \u2014 flash memory, no moving parts, fast."], ["HDD", "Hard Disk Drive \u2014 magnetic spinning platters."], ["Optical Storage", "Laser reads/writes discs: CD, DVD, Blu-ray."], ["Magnetic Tape", "Sequential access; backups/archive."], ["USB Flash Drive", "Portable flash storage."], ["Memory Card", "Small flash storage for cameras/phones."], ["Cloud Storage", "Data stored on remote servers via internet."], ["Capacity", "Amount of data a device can hold."], ["Access Speed", "How quickly data can be read/written."], ["Portability", "How easily device can be carried."], ["Durability", "How well device withstands damage."], ["CD", "Optical disc, ~700 MB."], ["DVD", "Optical disc, ~4.7 GB."], ["Blu-ray", "Optical disc, ~25 GB, HD video."], ["Sequential Access", "Data read in order, e.g. tape."], ["Direct Access", "Data accessed immediately, e.g. SSD/HDD."], ["Backup", "Copy of data kept for recovery."], ["Archive", "Long-term storage of rarely used data."], ["Flash Memory", "Non-volatile electronic storage, no moving parts."], ["External Hard Drive", "Portable HDD/SSD connected by USB."]], "4. Networks & Effects": [["LAN", "Local Area Network \u2014 small area, e.g. school."], ["WAN", "Wide Area Network \u2014 large area, e.g. internet."], ["Router", "Directs data between networks."], ["Switch", "Connects devices in a LAN, sends data to correct device."], ["Hub", "Broadcasts data to all devices in LAN."], ["Modem", "Converts signals for internet connection."], ["IP Address", "Unique address identifying device on network."], ["MAC Address", "Unique hardware address of NIC."], ["Wi-Fi", "Wireless LAN using radio waves."], ["Bluetooth", "Short-range wireless connection."], ["Bandwidth", "Amount of data transferred per second."], ["Protocol", "Rules for communication between devices."], ["Client-Server", "Server provides services to client devices."], ["Peer-to-Peer", "Devices share resources equally, no server."], ["Intranet", "Private internal network of organisation."], ["Extranet", "Intranet extended to authorised outsiders."], ["Cloud Computing", "Using remote servers for storage/processing."], ["Video Conferencing", "Live audio/video meeting over network."], ["Email", "Sending messages electronically over network."], ["ISP", "Internet Service Provider."]], "5. Effects of Using IT": [["Digital Divide", "Gap between those with/without IT access."], ["Automation", "Machines doing tasks without human input."], ["Robotics", "Use of robots in industry, e.g. car manufacture."], ["Health Issue (RSI)", "Repetitive Strain Injury from repeated movements."], ["Eye Strain", "From looking at screen too long."], ["Ergonomics", "Designing workplace for comfort/safety."], ["Working from Home", "Using IT to work remotely."], ["E-commerce", "Buying/selling online."], ["Social Networking", "Connecting/sharing via online platforms."], ["Cyberbullying", "Bullying using digital technology."], ["Identity Theft", "Stealing personal data for fraud."], ["Phishing", "Fake messages tricking users to reveal data."], ["Malware", "Malicious software, e.g. virus, spyware."], ["Copyright", "Legal right protecting creators' work."], ["Plagiarism", "Copying others' work as your own."], ["E-waste", "Discarded electronic devices harming environment."], ["Online Banking", "Managing bank account via internet."], ["Digital Footprint", "Trail of data left by online activity."], ["Microprocessor-Controlled Device", "Device controlled by embedded chip, e.g. washing machine."], ["Expert System", "AI system giving advice like human expert."]], "6. ICT Applications": [["Online Shopping", "Buying goods via websites/apps."], ["Barcode (POS)", "Point of Sale \u2014 scanned at checkout, stock updated."], ["EFTPOS", "Electronic Funds Transfer at Point of Sale \u2014 card payment."], ["Internet Banking", "Banking services online."], ["ATM", "Automated Teller Machine \u2014 cash withdrawals."], ["Chip and PIN", "Card payment verified by PIN."], ["Contactless Payment", "Tap card/phone to pay."], ["Modelling", "Computer simulation of real-life system."], ["Spreadsheet Model", "Using formulas to predict outcomes, e.g. budgets."], ["CAD", "Computer-Aided Design \u2014 designing products/buildings."], ["CAM", "Computer-Aided Manufacture \u2014 controlling machinery."], ["Control System", "Sensors + computer + actuators control process."], ["Recognition System", "Identifies people/objects, e.g. face recognition."], ["Satellite System", "Uses satellites, e.g. GPS, weather."], ["GPS", "Global Positioning System \u2014 location tracking."], ["Booking System", "Reserving seats/tickets online."], ["School Management System", "Records attendance, grades, timetables."], ["Medical Expert System", "Diagnoses illness from symptoms."], ["Weather Forecasting", "Supercomputers model weather data."], ["Traffic Control", "Sensors/cameras manage traffic flow."]], "7. Systems Life Cycle": [["Systems Life Cycle", "Stages: analysis, design, development/testing, implementation, documentation, evaluation."], ["Analysis", "Investigating current system and user requirements."], ["Fact-Finding", "Questionnaires, interviews, observation, document examination."], ["Design", "Planning inputs, outputs, file structure, validation."], ["Validation", "Checking data is reasonable/sensible."], ["Verification", "Checking data entered correctly, e.g. double entry."], ["Range Check", "Data within set limits."], ["Type Check", "Data is correct type, e.g. number."], ["Presence Check", "Required field not left blank."], ["Format Check", "Data follows pattern, e.g. date."], ["Check Digit", "Calculated digit detecting entry errors."], ["Development", "Building the system."], ["Testing", "Checking system works; test data types."], ["Normal Test Data", "Valid data within range."], ["Abnormal Test Data", "Invalid data that should be rejected."], ["Extreme Test Data", "Data at boundary limits."], ["Implementation", "Installing new system: direct, parallel, pilot, phased."], ["Parallel Running", "Old and new systems run together."], ["Documentation", "User guide and technical documentation."], ["Evaluation", "Comparing system against requirements."]], "8. Safety & Security": [["Password", "Secret word/phrase to access account."], ["Strong Password", "Long mix of letters, numbers, symbols."], ["Biometrics", "Body features for ID, e.g. fingerprint."], ["Firewall", "Filters network traffic, blocks unauthorised access."], ["Antivirus", "Detects/removes malware."], ["Encryption", "Scrambling data so only authorised users read it."], ["SSL", "Secure Sockets Layer \u2014 encrypts web data."], ["Hacking", "Unauthorised access to computer system."], ["Pharming", "Redirecting users to fake website."], ["Spyware", "Secretly monitors user activity."], ["Ransomware", "Locks files, demands payment."], ["Two-Factor Authentication", "Two proofs of identity, e.g. password + code."], ["Access Rights", "Permissions controlling who can view/edit files."], ["Data Protection Act", "Law protecting personal data."], ["Backup", "Copy kept separately for recovery."], ["Surge Protector", "Protects from power surges."], ["Trailing Cables", "Trip hazard in computer rooms."], ["Overloaded Sockets", "Fire risk from too many plugs."], ["Liquid Spillage", "Damage/shock risk near computers."], ["Regular Breaks", "Prevent eye strain and RSI."]], "9. Audience": [["Audience", "People a product is designed for."], ["Target Audience", "Specific group product aims at."], ["Age", "Consider language, content, font size."], ["Gender", "Avoid stereotypes; inclusive design."], ["Culture", "Respect beliefs, colours, images."], ["Disability", "Accessibility: alt text, captions, contrast."], ["House Style", "Consistent fonts, colours, logo across documents."], ["Corporate Image", "Recognisable branding of organisation."], ["Layout", "Arrangement of text/images on page."], ["White Space", "Empty space improving readability."], ["Serif Font", "Font with small strokes, formal, e.g. Times."], ["Sans-Serif Font", "Clean font without strokes, e.g. Arial."], ["Alignment", "Positioning text: left, centre, right, justified."], ["Contrast", "Difference between text and background colours."], ["Accessibility", "Design usable by everyone."], ["Alt Text", "Description of image for screen readers."], ["Navigation", "Menus/links helping users move around."], ["Consistency", "Same style throughout product."], ["Readability", "How easily text can be read."], ["Purpose", "Reason product is created."]], "10. Communication": [["Email", "Electronic mail over internet."], ["CC", "Carbon copy \u2014 send copy to others."], ["BCC", "Blind carbon copy \u2014 hidden recipients."], ["Attachment", "File sent with email."], ["Netiquette", "Polite behaviour online."], ["Blog", "Online journal with regular posts."], ["Wiki", "Website edited collaboratively by users."], ["Forum", "Online discussion board."], ["Social Media", "Platforms for sharing/connecting."], ["Video Conferencing", "Live meeting with audio/video."], ["Webinar", "Online seminar/presentation."], ["Podcast", "Audio episodes downloaded/streamed."], ["Streaming", "Playing media without downloading fully."], ["Download", "Copying file from internet to device."], ["Upload", "Sending file from device to internet."], ["Hyperlink", "Clickable link to another page/file."], ["URL", "Uniform Resource Locator \u2014 web address."], ["Browser", "Software to view web pages."], ["Search Engine", "Finds web pages by keywords."], ["Cloud Collaboration", "Multiple users editing shared documents online."]]};
+let CARDS = [];
+let order = [], idx = 0, known = new Set();
+const $ = id => document.getElementById(id);
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function start(){ order = shuffle(CARDS.map((_,i)=>i)); idx = 0; known = new Set();
+  $('done').style.display='none'; $('scene').style.display='block'; $('controls').style.display='flex'; show(); }
+function show(){
+  const [term, def] = CARDS[order[idx]];
+  $('card').classList.remove('flipped');
+  setTimeout(()=>{ $('term').textContent = term; $('def').textContent = def; }, 120);
+  $('counter').textContent = `Card ${idx+1} of ${CARDS.length} • Known: ${known.size}`;
+  $('progress').style.width = (known.size / CARDS.length * 100) + '%';
+}
+function finish(){
+  $('scene').style.display='none'; $('controls').style.display='none'; $('done').style.display='block';
+  $('score').textContent = `You knew ${known.size} of ${CARDS.length} terms.`;
+  $('counter').textContent = ''; $('progress').style.width = '100%';
+}
+$('scene').addEventListener('click', ()=> $('card').classList.toggle('flipped'));
+$('next').addEventListener('click', ()=>{ if(idx < CARDS.length-1){ idx++; show(); } else finish(); });
+$('prev').addEventListener('click', ()=>{ if(idx > 0){ idx--; show(); } });
+$('know').addEventListener('click', ()=>{ known.add(order[idx]); if(idx < CARDS.length-1){ idx++; show(); } else finish(); });
+$('dont').addEventListener('click', ()=>{ known.delete(order[idx]); if(idx < CARDS.length-1){ idx++; show(); } else finish(); });
+$('restart').addEventListener('click', start);
+const sel = $('chapter');
+Object.keys(CHAPTERS).forEach(k=>{ const o=document.createElement('option'); o.value=k; o.textContent='Chapter '+k; sel.appendChild(o); });
+sel.addEventListener('change', ()=>{ CARDS = CHAPTERS[sel.value]; start(); });
+CARDS = CHAPTERS[Object.keys(CHAPTERS)[0]];
+start();
+</script>
+</body>
+</html>
