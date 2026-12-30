@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172B63">
+<title>Offline — SrWL Learning</title>
+<style>
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; background:#F0F7FF; color:#172B63;
+         display:flex; min-height:100vh; align-items:center; justify-content:center; text-align:center; }
+  .card { background:#fff; border-radius:16px; padding:40px 32px; max-width:340px; margin:16px;
+          box-shadow:0 4px 24px rgba(23,43,99,.12); }
+  .badge { display:inline-block; background:#172B63; color:#FFD54F; font-weight:bold;
+           padding:8px 18px; border-radius:10px; font-size:22px; letter-spacing:1px; }
+  h1 { font-size:20px; margin:20px 0 8px; }
+  p { color:#245A81; font-size:15px; line-height:1.5; margin:0 0 20px; }
+  button { background:#172B63; color:#fff; border:0; border-radius:10px;
+           padding:12px 28px; font-size:15px; font-weight:bold; cursor:pointer; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">SrWL</div>
+    <h1>You are offline</h1>
+    <p>No internet connection right now. Please check your connection and try again.</p>
+    <button onclick="location.reload()">Try again</button>
+  </div>
+</body>
+</html>
