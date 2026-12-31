@@ -7,16 +7,12 @@
 <meta name="description" content="Wai Lin Htet — Senior Lecturer and Academic Researcher teaching Cambridge IGCSE/A-Level Computer Science & ICT, OSSD, Python, and AI-integrated curricula in Yangon, Myanmar.">
 
 <!-- PWA -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#1d1d1f">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#172B63">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="WLH Academic">
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js'); });
-  }
-</script>
+<meta name="apple-mobile-web-app-title" content="SrWL">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-X74PEWZMJV"></script>
@@ -403,5 +399,7 @@ function copyEmail(btn){
   }).catch(function(){});
 })();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('/sw.js');}</script>
+<script src="/install-banner.js" defer></script>
 </body>
 </html>
