@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 footer.foot{padding:32px 0 60px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:24px;text-align:center}
 
 /* ---------- Firebase login gate + free preview (v2 pattern) ---------- */
-/* Signed-out / pending visitors read Section 1 and try Day 1 free. Sections 2-9 and Days 2-100 stay locked until Google sign-in + teacher approval. */
+/* Signed-out / pending visitors read Section 1 and try Day 1 free. Sections 2-11 and Days 2-100 stay locked until Google sign-in + teacher approval. */
 .free-banner{display:none;align-items:center;justify-content:center;gap:14px;position:sticky;top:0;z-index:60;background:#e8f1fd;color:var(--ink);border-bottom:1px solid rgba(0,113,227,.35);padding:10px 16px;text-align:center;font-weight:600;font-size:.92rem}
 .free-banner .free-banner-btn{flex:0 0 auto;background:var(--p1);color:#fff;border:none;padding:8px 16px;border-radius:980px;cursor:pointer;font-weight:600;font-size:.88rem;white-space:nowrap}
 @media (max-width:640px){.free-banner{flex-wrap:wrap;gap:8px}}
@@ -259,15 +259,15 @@ body.chapters-locked .day-lock{display:block;text-align:center;background:var(--
 </head>
 <body class="chapters-locked">
 
-<!-- FREE PREVIEW BANNER — shown while Sections 2-9 and Days 2-100 are locked. -->
+<!-- FREE PREVIEW BANNER — shown while Sections 2-11 and Days 2-100 are locked. -->
 <div class="free-banner" id="freeBanner">
-  <span id="freeBannerMsg">📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–9 and Days 2–100.</span>
+  <span id="freeBannerMsg">📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–11 and Days 2–100.</span>
   <button type="button" class="free-banner-btn" id="freeBannerBtn">Sign in with Google</button>
 </div>
 
 <!-- FIREBASE LOGIN GATE — the overlay below is shown only for hard errors
      (Firebase not configured / account check failed). Section 1 and Day 1 are
-     free to read; Sections 2-9 and Days 2-100 are locked until Google sign-in
+     free to read; Sections 2-11 and Days 2-100 are locked until Google sign-in
      + teacher approval. No passwords are stored on this page. -->
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-card">
@@ -306,7 +306,7 @@ body.chapters-locked .day-lock{display:block;text-align:center;background:var(--
         <div class="hero-badge"><span>IGCSE Level &bull; Python &bull; Lessons + 100 exercises &bull;</span></div>
         <h1>Python Programming <span>Basics — IGCSE Level</span></h1>
         <p class="sub">Eleven lessons that teach you Python from zero, plus 100 practice exercises — one a day — that build the programming skills for IGCSE Computer Science Paper 2 (0478 and 4CP0). Section 1 and Day 1 are free — sign in with Google to unlock the rest.</p>
-        <p class="note" style="margin-top:-12px"><strong>Course map:</strong> Lessons 1–9 (Python Basics) · Practice Modules 1–9 (Days 1–100 + 5 Bonus) · 105 programs in total · Exam target: May/June 2027</p>
+        <p class="note" style="margin-top:-12px"><strong>Course map:</strong> Lessons 1–11 (Python Basics) · Practice Modules 1–9 (Days 1–100 + 5 Bonus) · 105 programs in total · Exam target: May/June 2027</p>
         <div class="cta">
           <button class="btn solid big" type="button" data-go="lessons/L1"><span>Start with Section 1 — it&rsquo;s free</span> <span>&rarr;</span></button>
           <button class="btn big" type="button" id="seeList">See the course list</button>
@@ -377,7 +377,7 @@ print("Hello", first_name)</pre>
     <div class="wrap">
       <div class="section-eyebrow">Curriculum</div>
       <h2>Course list</h2>
-      <p class="lede">Eleven lessons and nine practice modules, in one combined page. Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–9 and Days 2–100.</p>
+      <p class="lede">Eleven lessons and nine practice modules, in one combined page. Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–11 and Days 2–100.</p>
       <div class="papers">
         <article class="paper p1">
           <header>
@@ -3322,7 +3322,7 @@ route();
 
 <script type="module">
   // ===== Firebase Login Gate + Free Preview (v2 pattern, Nov 2026) =====
-  // Access rule: Section 1 and Day 1 are free for everyone. Sections 2-9
+  // Access rule: Section 1 and Day 1 are free for everyone. Sections 2-11
   // and Days 2-100 unlock after Google sign-in via the SrWL portal
   // + teacher approval. No passwords are stored on this page.
   // The dashboard enrollment + approval remain the real access control; this
@@ -3379,7 +3379,7 @@ route();
     if (userNameEl) { userNameEl.textContent = name; userNameEl.hidden = false; }
   }
 
-  // Free-preview state: Section 1 readable and Day 1 open; Sections 2-9 and Days 2-100 locked.
+  // Free-preview state: Section 1 readable and Day 1 open; Sections 2-11 and Days 2-100 locked.
   function lockChapters() {
     document.body.classList.add('chapters-locked');
     if (window.__pyRoute) window.__pyRoute();
@@ -3436,7 +3436,7 @@ route();
         // Signed out: no redirect — Section 1 and Day 1 are free, the rest is locked.
         showSignedOut();
         lockChapters();
-        setBanner('📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–9 and Days 2–100.', true);
+        setBanner('📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–11 and Days 2–100.', true);
         return;
       }
       const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Student');
