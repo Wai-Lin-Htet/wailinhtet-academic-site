@@ -108,7 +108,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 footer.foot{padding:32px 0 60px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);margin-top:24px;text-align:center}
 
 /* ---------- Firebase login gate + free preview (v2 pattern) ---------- */
-/* Signed-out / pending visitors read Section 1 and try Day 1 free. Sections 2-9 and Days 2-100 stay locked until Google sign-in + teacher approval. */
+/* Signed-out / pending visitors read Section 1 and try Day 1 free. Sections 2-11 and Days 2-100 stay locked until Google sign-in + teacher approval. */
 .free-banner{display:none;align-items:center;justify-content:center;gap:14px;position:sticky;top:0;z-index:60;background:#e8f1fd;color:var(--ink);border-bottom:1px solid rgba(0,113,227,.35);padding:10px 16px;text-align:center;font-weight:600;font-size:.92rem}
 .free-banner .free-banner-btn{flex:0 0 auto;background:var(--p1);color:#fff;border:none;padding:8px 16px;border-radius:980px;cursor:pointer;font-weight:600;font-size:.88rem;white-space:nowrap}
 @media (max-width:640px){.free-banner{flex-wrap:wrap;gap:8px}}
@@ -259,15 +259,15 @@ body.chapters-locked .day-lock{display:block;text-align:center;background:var(--
 </head>
 <body class="chapters-locked">
 
-<!-- FREE PREVIEW BANNER — shown while Sections 2-9 and Days 2-100 are locked. -->
+<!-- FREE PREVIEW BANNER — shown while Sections 2-11 and Days 2-100 are locked. -->
 <div class="free-banner" id="freeBanner">
-  <span id="freeBannerMsg">📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–9 and Days 2–100.</span>
+  <span id="freeBannerMsg">📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–11 and Days 2–100.</span>
   <button type="button" class="free-banner-btn" id="freeBannerBtn">Sign in with Google</button>
 </div>
 
 <!-- FIREBASE LOGIN GATE — the overlay below is shown only for hard errors
      (Firebase not configured / account check failed). Section 1 and Day 1 are
-     free to read; Sections 2-9 and Days 2-100 are locked until Google sign-in
+     free to read; Sections 2-11 and Days 2-100 are locked until Google sign-in
      + teacher approval. No passwords are stored on this page. -->
 <div class="auth-overlay" id="authOverlay">
   <div class="auth-card">
@@ -305,8 +305,8 @@ body.chapters-locked .day-lock{display:block;text-align:center;background:var(--
       <div>
         <div class="hero-badge"><span>IGCSE Level &bull; Python &bull; Lessons + 100 exercises &bull;</span></div>
         <h1>Python Programming <span>Basics — IGCSE Level</span></h1>
-        <p class="sub">Nine lessons that teach you Python from zero, plus 100 practice exercises — one a day — that build the programming skills for IGCSE Computer Science Paper 2 (0478 and 4CP0). Section 1 and Day 1 are free — sign in with Google to unlock the rest.</p>
-        <p class="note" style="margin-top:-12px"><strong>Course map:</strong> Lessons 1–9 (Python Basics) · Practice Modules 1–9 (Days 1–100 + 5 Bonus) · 105 programs in total · Exam target: May/June 2027</p>
+        <p class="sub">Eleven lessons that teach you Python from zero, plus 100 practice exercises — one a day — that build the programming skills for IGCSE Computer Science Paper 2 (0478 and 4CP0). Section 1 and Day 1 are free — sign in with Google to unlock the rest.</p>
+        <p class="note" style="margin-top:-12px"><strong>Course map:</strong> Lessons 1–11 (Python Basics) · Practice Modules 1–9 (Days 1–100 + 5 Bonus) · 105 programs in total · Exam target: May/June 2027</p>
         <div class="cta">
           <button class="btn solid big" type="button" data-go="lessons/L1"><span>Start with Section 1 — it&rsquo;s free</span> <span>&rarr;</span></button>
           <button class="btn big" type="button" id="seeList">See the course list</button>
@@ -377,12 +377,12 @@ print("Hello", first_name)</pre>
     <div class="wrap">
       <div class="section-eyebrow">Curriculum</div>
       <h2>Course list</h2>
-      <p class="lede">Nine lessons and nine practice modules, in one combined page. Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–9 and Days 2–100.</p>
+      <p class="lede">Eleven lessons and nine practice modules, in one combined page. Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–11 and Days 2–100.</p>
       <div class="papers">
         <article class="paper p1">
           <header>
             <h3>Lessons · Python Basics</h3>
-            <p class="meta">Sections 1–9 · Variables, data types, operations, conditionals, loops, functions, lists, dictionaries</p>
+            <p class="meta">Sections 1–11 · Variables, data types, operations, conditionals, loops, functions, lists, dictionaries, 1D &amp; 2D arrays</p>
           </header>
           <ul class="chlist" id="listLessons"></ul>
           <button class="btn solid" type="button" data-go="lessons/L1">Open the lessons</button>
@@ -412,13 +412,14 @@ print("Hello", first_name)</pre>
   <div class="wrap">
     <div class="viewhead">
       <h1>Lessons · Python Basics</h1>
-      <p>Nine lessons, from your first program to dictionaries. Each lesson ends with a &ldquo;Try it&rdquo; task and two check-yourself questions. Section 1 is free — the rest unlock after sign-in + teacher approval.</p>
+      <p>Eleven lessons, from your first program to 2D arrays. Each lesson ends with a &ldquo;Try it&rdquo; task and two check-yourself questions. Section 1 is free — the rest unlock after sign-in + teacher approval.</p>
     </div>
     <div class="reader" data-reader="lessons">
       <nav class="chapnav" aria-label="Lesson sections"></nav>
       <div class="chapters">
 <article class="chapter" data-kind="lesson" data-ch="L1" data-title="Python Basics" hidden>
   <div class="chead"><div class="num">1</div><div><h2>Section 1 — Python Basics</h2><p>What Python is, and your first program.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/2sVlQsBrBF4" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
 <h3><small>1.1</small>What is Python?</h3>
 <p><strong>Python</strong> is a high-level programming language. It is easy to learn, readable and widely used. We can write and run programs using Python.</p>
 <dl class="terms">
@@ -442,6 +443,7 @@ print("Hello", first_name)</pre>
 
 <article class="chapter" data-kind="lesson" data-ch="L2" data-title="Variables" hidden>
   <div class="chead"><div class="num">2</div><div><h2>Section 2 — Variables</h2><p>Storing values under a name.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/LwMO5N9u1d0" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 2 — Variables</h2>
@@ -478,6 +480,7 @@ print(city)</pre></div>
 
 <article class="chapter" data-kind="lesson" data-ch="L3" data-title="Data Types" hidden>
   <div class="chead"><div class="num">3</div><div><h2>Section 3 — Data Types</h2><p>int, float, str and bool.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/Z0Q-6HftR9M" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 3 — Data Types</h2>
@@ -519,6 +522,7 @@ print(passed)</pre></div>
 
 <article class="chapter" data-kind="lesson" data-ch="L4" data-title="Basic Operations" hidden>
   <div class="chead"><div class="num">4</div><div><h2>Section 4 — Basic Operations</h2><p>Arithmetic operators: +, -, *, /, //, %, **.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/zgaqM8dMOio" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 4 — Basic Operations</h2>
@@ -560,6 +564,7 @@ print(25 % 4)    # 1
 
 <article class="chapter" data-kind="lesson" data-ch="L5" data-title="Conditionals" hidden>
   <div class="chead"><div class="num">5</div><div><h2>Section 5 — Conditionals</h2><p>if, elif and else.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/VDf1zjfcowQ" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 5 — Conditionals</h2>
@@ -610,6 +615,7 @@ else:
 
 <article class="chapter" data-kind="lesson" data-ch="L6" data-title="Loops" hidden>
   <div class="chead"><div class="num">6</div><div><h2>Section 6 — Loops</h2><p>for and while loops.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/O0FoSdbvCD0" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 6 — Loops</h2>
@@ -658,6 +664,7 @@ while count &lt;= 5:
 
 <article class="chapter" data-kind="lesson" data-ch="L7" data-title="Functions" hidden>
   <div class="chead"><div class="num">7</div><div><h2>Section 7 — Functions</h2><p>def, return and parameters.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/OEqoBiBfMLM" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 7 — Functions</h2>
@@ -692,6 +699,7 @@ print(double(7))   # 14</pre></div>
 
 <article class="chapter" data-kind="lesson" data-ch="L8" data-title="Lists" hidden>
   <div class="chead"><div class="num">8</div><div><h2>Section 8 — Lists</h2><p>Ordered collections and list methods.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/nmNcWfWGoio" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 8 — Lists</h2>
@@ -729,6 +737,7 @@ print(foods)</pre></div>
 
 <article class="chapter" data-kind="lesson" data-ch="L9" data-title="Dictionaries" hidden>
   <div class="chead"><div class="num">9</div><div><h2>Section 9 — Dictionaries</h2><p>Key-value pairs.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/TkQzWdZTQRA" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
   <div class="chapter-lock">
   <div class="lock-icon">🔒</div>
   <h2>Section 9 — Dictionaries</h2>
@@ -760,6 +769,101 @@ print(book)</pre></div>
 <ol><li>How do you get the value for the key &ldquo;name&rdquo; from the dictionary person? [1]</li><li>Can a dictionary have two keys with the same name? [1]</li></ol>
 <div class="callout"><span class="lab">Model answers</span><ol><li><code>person["name"]</code>.</li><li>No — keys must be unique.</li></ol></div>
 <p class="note">Practise next: <a href="#practice/M7">Module 7 — Days 52–69</a> (Days 60–61 and 68 use dictionaries).</p>
+</article>
+
+<article class="chapter" data-kind="lesson" data-ch="L10" data-title="1D Arrays" hidden>
+<div class="chead"><div class="num">10</div><div><h2>Section 10 — 1D Arrays</h2><p>Store a row of values under one name and work through them with a loop.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/Ip4VpTghI1M" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
+<div class="chapter-lock">
+<div class="lock-icon">🔒</div>
+<h2>Section 10 — 1D Arrays</h2>
+<p>This section is for approved SrWL Learning students. Sign in with Google to unlock it — Section 1 is free to read now.</p>
+<button type="button" class="lock-btn" data-signin>Sign in with Google</button>
+</div>
+<h3><small>10.1</small>What is a 1D array?</h3>
+<p>A <strong>one-dimensional (1D) array</strong> stores several values of the same type under one name, like a row of numbered boxes. Each value is an <strong>element</strong>, and its position is its <strong>index</strong>. In Python we use a list to implement an array, and counting starts at index <code>0</code>.</p>
+<pre class="code" data-lang="Python">marks = [72, 85, 64, 90, 77]
+print(marks[0])   # first element
+print(marks[3])   # fourth element
+marks[2] = 70     # change the third element
+print(marks)</pre>
+<p>Output:</p>
+<pre class="code" data-lang="Output">72
+90
+[72, 85, 70, 90, 77]</pre>
+<dl class="terms">
+<div><dt>Element</dt><dd>One value stored in the array, e.g. <code>marks[1]</code> is 85.</dd></div>
+<div><dt>Index</dt><dd>The position of an element, starting from 0. The last index is <code>len(marks) - 1</code>.</dd></div>
+<div><dt>Traversal</dt><dd>Visiting every element in turn, usually with a <code>for</code> loop.</dd></div>
+</dl>
+<h3><small>10.2</small>Working through an array</h3>
+<p>A loop lets one piece of code process every element — for example, to find a total and an average, or to search for a value.</p>
+<pre class="code" data-lang="Python">marks = [72, 85, 64, 90, 77]
+total = 0
+for mark in marks:
+    total = total + mark
+print("Total:", total)
+print("Average:", total / len(marks))</pre>
+<p>Output:</p>
+<pre class="code" data-lang="Output">Total: 388
+Average: 77.6</pre>
+<div class="callout"><span class="lab">Exam tip</span>Arrays are a favourite IGCSE topic: be ready to declare an array, assign values by index, and use a loop to total, count, search or find the largest value. Watch out for the off-by-one error — the first index is 0, not 1.</div>
+<div class="lab-box"><h4>Try it</h4><p class="hint">Create an array of five prices. Use a loop to print each price, then print the total.</p></div>
+<h3><small>10.3</small>Check yourself</h3>
+<ol><li>In <code>scores = [10, 20, 30]</code>, what is <code>scores[1]</code>? [1]</li><li>Why is <code>scores[3]</code> an error in that array? [1]</li><li>Write code to add every element of <code>scores</code> to a variable called <code>total</code>. [3]</li></ol>
+<div class="callout"><span class="lab">Model answers</span><ol><li>20 — indexes start at 0.</li><li>The array has indexes 0, 1 and 2 only; index 3 is out of range.</li><li><code>total = 0</code> then <code>for s in scores: total = total + s</code>.</li></ol></div>
+<p class="note">Next: <a href="#lessons/L11">Section 11 — 2D Arrays</a>.</p>
+</article>
+
+<article class="chapter" data-kind="lesson" data-ch="L11" data-title="2D Arrays" hidden>
+<div class="chead"><div class="num">11</div><div><h2>Section 11 — 2D Arrays</h2><p>Store a table of values in rows and columns.</p></div></div>
+<p style="margin:12px 0 0"><a class="btn" href="https://youtu.be/I2XvXO85DW4" target="_blank" rel="noopener">▶ Watch on YouTube</a></p>
+<div class="chapter-lock">
+<div class="lock-icon">🔒</div>
+<h2>Section 11 — 2D Arrays</h2>
+<p>This section is for approved SrWL Learning students. Sign in with Google to unlock it — Section 1 is free to read now.</p>
+<button type="button" class="lock-btn" data-signin>Sign in with Google</button>
+</div>
+<h3><small>11.1</small>What is a 2D array?</h3>
+<p>A <strong>two-dimensional (2D) array</strong> stores values in a table of <strong>rows</strong> and <strong>columns</strong> — like a spreadsheet, a seating plan or a game board. In Python we implement it as a list of lists: each inner list is one row. An element needs two indexes, <code>grid[row][column]</code>, and both start at 0.</p>
+<pre class="code" data-lang="Python">marks = [
+    [72, 85, 64],   # row 0: student 1
+    [90, 77, 88],   # row 1: student 2
+    [65, 70, 81]    # row 2: student 3
+]
+print(marks[0][1])  # row 0, column 1
+print(marks[2][2])  # row 2, column 2
+marks[1][0] = 95    # change one element
+print(marks[1])</pre>
+<p>Output:</p>
+<pre class="code" data-lang="Output">85
+81
+[95, 77, 88]</pre>
+<dl class="terms">
+<div><dt>Row</dt><dd>One inner list, e.g. <code>marks[1]</code> is the whole second row.</dd></div>
+<div><dt>Column</dt><dd>The same position in every row, e.g. column 0 is 72, 90 and 65.</dd></div>
+<div><dt>Nested loop</dt><dd>A loop inside a loop — the outer loop visits each row, the inner loop visits each column in that row.</dd></div>
+</dl>
+<h3><small>11.2</small>Working through a 2D array</h3>
+<p>Use nested loops to visit every element — for example, to print the table row by row, or to total all the values.</p>
+<pre class="code" data-lang="Python">marks = [[72, 85, 64], [90, 77, 88], [65, 70, 81]]
+total = 0
+for row in marks:
+    for mark in row:
+        total = total + mark
+    print(row)
+print("Total:", total)</pre>
+<p>Output:</p>
+<pre class="code" data-lang="Output">[72, 85, 64]
+[90, 77, 88]
+[65, 70, 81]
+Total: 692</pre>
+<div class="callout"><span class="lab">Exam tip</span>In IGCSE questions, always state which index is the row and which is the column, and trace nested loops carefully: the inner loop runs completely for every single run of the outer loop.</div>
+<div class="lab-box"><h4>Try it</h4><p class="hint">Create a 2D array for a 3 by 3 seating plan of names. Print the name in row 1, column 2, then print every row.</p></div>
+<h3><small>11.3</small>Check yourself</h3>
+<ol><li>In <code>grid = [[1, 2], [3, 4]]</code>, what is <code>grid[1][0]</code>? [1]</li><li>How many indexes does an element of a 2D array need, and what does each one mean? [2]</li><li>Write nested loops to print every element of <code>grid</code>. [3]</li></ol>
+<div class="callout"><span class="lab">Model answers</span><ol><li>3 — row 1 is [3, 4], and column 0 of that row is 3.</li><li>Two: the first selects the row, the second selects the column within that row.</li><li><code>for row in grid:</code> then, indented inside it, <code>for item in row: print(item)</code>.</li></ol></div>
+<p class="note">Well done — you have finished the eleven lessons. Practise next: <a href="#practice">Practice modules</a>.</p>
 </article>
       </div>
     </div>
@@ -3218,7 +3322,7 @@ route();
 
 <script type="module">
   // ===== Firebase Login Gate + Free Preview (v2 pattern, Nov 2026) =====
-  // Access rule: Section 1 and Day 1 are free for everyone. Sections 2-9
+  // Access rule: Section 1 and Day 1 are free for everyone. Sections 2-11
   // and Days 2-100 unlock after Google sign-in via the SrWL portal
   // + teacher approval. No passwords are stored on this page.
   // The dashboard enrollment + approval remain the real access control; this
@@ -3275,7 +3379,7 @@ route();
     if (userNameEl) { userNameEl.textContent = name; userNameEl.hidden = false; }
   }
 
-  // Free-preview state: Section 1 readable and Day 1 open; Sections 2-9 and Days 2-100 locked.
+  // Free-preview state: Section 1 readable and Day 1 open; Sections 2-11 and Days 2-100 locked.
   function lockChapters() {
     document.body.classList.add('chapters-locked');
     if (window.__pyRoute) window.__pyRoute();
@@ -3332,7 +3436,7 @@ route();
         // Signed out: no redirect — Section 1 and Day 1 are free, the rest is locked.
         showSignedOut();
         lockChapters();
-        setBanner('📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–9 and Days 2–100.', true);
+        setBanner('📖 Section 1 and Day 1 are free — sign in with Google to unlock Sections 2–11 and Days 2–100.', true);
         return;
       }
       const displayName = user.displayName || (user.email ? user.email.split('@')[0] : 'Student');
