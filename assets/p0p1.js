@@ -18,7 +18,7 @@ function faq(){return '<section class="p0p1" id="faq"><h2>Frequently asked quest
 document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){var s=a.href.indexOf('subject=')>-1;a.href='mailto:'+EMAIL+(s?'?subject='+encodeURIComponent('Book a free trial class'):'');if(/@/.test(a.textContent))a.textContent=EMAIL;});
 document.querySelectorAll('a,button').forEach(function(a){var t=(a.textContent||'').trim();if(/^(book|start|join|try).*(free trial|trial class)|^free trial/i.test(t))a.textContent='Book a free trial class';});
 var nav=document.querySelector('header nav,nav,header');
-if(nav&&!document.querySelector('a[href="/course-fees"]'))nav.appendChild(el('<a class="p0p1-navlink" href="/course-fees">Fees &amp; Free Trial</a>'));
+
 if(nav&&!document.querySelector('a[href="/OSSD_CS_Grade12_wh.html"]'))nav.appendChild(el('<a class="p0p1-navlink" href="/OSSD_CS_Grade12_wh.html">OSSD</a>'));
 if(isPortal&&nav){[['Home','/'],['Fees','/course-fees'],['Trial',TRIAL],['Telegram','https://t.me/SayarWaiLin'],['Viber','viber://chat?number=%2B959797678743']].forEach(function(p){if(nav.textContent.indexOf(p[0])<0)nav.appendChild(el('<a class="p0p1-navlink" href="'+p[1]+'">'+p[0]+'</a>'));});}
 var main=document.querySelector('main')||document.body;
@@ -29,3 +29,4 @@ if(isFees){insertTop(el('<div><section class="p0p1" id="schedule"><h2>Class sche
 if(isCourse){insertTop(el('<section class="p0p1">'+(isICTCS?'<h2>May/June 2027 exam preparation</h2>':'<h2>OSSD Computer Science</h2>')+'<p>Live online classes on Zoom for students in Myanmar, in small groups of maximum 8 students. Start with a free trial class.</p><p><a class="p0p1-btn" href="/course-fees">See Fees</a><a class="p0p1-btn alt" href="'+TRIAL+'">Book a free trial class</a></p>'+contactLine()+'</section>'));}
 document.body.appendChild(el('<footer class="p0p1-footer"><nav><a href="/">Home</a><a href="/course-fees">Fees</a><a href="'+TRIAL+'">Trial</a><a href="https://t.me/SayarWaiLin" target="_blank" rel="noopener">Telegram</a><a href="viber://chat?number=%2B959797678743">Viber '+VIBER+'</a></nav><p><a href="mailto:'+EMAIL+'">'+EMAIL+'</a></p></footer>'));
 })();
+(function(){var n=document.querySelector('header nav,nav,header');if(n){var a=document.createElement('a');a.className='p0p1-navlink';a.href='/course-fees';a.textContent='Fees & Free Trial';n.appendChild(a);}})();
