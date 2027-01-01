@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script src=/assets/p0p1.js defer></script>
+  <script src="/assets/p0p1.js?v=nav-pill-1" defer></script>
   
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -53,6 +53,16 @@ nav{max-width:980px;margin:0 auto;display:flex;justify-content:space-between;ali
 .nav-links{display:flex;gap:1.75rem;list-style:none}
 .nav-links a{text-decoration:none;color:var(--text-muted);font-size:.85rem;font-weight:500;transition:color .2s}
 .nav-links a:hover{color:var(--text-main)}
+    header nav{max-width:1120px}
+    .nav-right{gap:.7rem}
+    .nav-links{align-items:center;gap:1.05rem}
+    .nav-links .nav-pill{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:.42rem .8rem;font-size:.82rem;font-weight:700;line-height:1;text-decoration:none}
+    .nav-links .nav-pill-courses{border:1px solid var(--text-main);color:var(--text-main);background:#fff}
+    .nav-links .nav-pill-fees{border:1px solid var(--text-main);background:var(--text-main);color:#fff}
+    .nav-links .nav-pill:hover{opacity:.85;color:inherit}
+    .nav-links .nav-pill-fees:hover{color:#fff}
+    @media(max-width:920px){.nav-links{gap:.7rem}.nav-links a{font-size:.78rem}header nav{padding-left:1rem;padding-right:1rem}}
+    @media(max-width:760px){header nav{flex-wrap:wrap;row-gap:.5rem}.nav-right{flex-wrap:wrap;justify-content:flex-end}header .nav-links{display:flex;gap:.5rem}header .nav-links li:not(.nav-pill-item){display:none}.nav-links .nav-pill{padding:.38rem .6rem;font-size:.72rem}}
 .lang-toggle{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-pill);overflow:hidden}
 .lang-toggle button{border:0;background:transparent;font:inherit;font-size:.78rem;font-weight:500;padding:.25rem .7rem;color:var(--text-muted);cursor:pointer}
 .lang-toggle button[aria-pressed="true"]{background:var(--text-main);color:#fff}
@@ -148,7 +158,8 @@ footer{border-top:1px solid var(--border);padding:3rem 1.5rem;text-align:center;
         <li><a href="about.html" data-my="ကျွန်ုပ်အကြောင်း">About</a></li>
         <li><a href="#research" data-my="သုတေသန">Research</a></li>
         <li><a href="#school" data-my="အွန်လိုင်းသင်တန်း">IT School</a></li>
-        <li><a href="#courses" data-my="သင်ရိုးများ">Courses</a></li>
+        <li class="nav-pill-item"><a class="nav-pill nav-pill-courses" href="#courses" data-my="သင်ရိုးများ">Courses</a></li>
+          <li class="nav-pill-item"><a class="nav-pill nav-pill-fees" href="course-fees.html">Fees &amp; Enrolment</a></li>
         <li><a href="#contact" data-my="ဆက်သွယ်ရန်">Contact</a></li>
         <li><a href="login.html" data-my="ဝင်ရန်">Sign in</a></li>
       </ul>
